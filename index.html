@@ -15,11 +15,14 @@
     :root {
       --bg-void: #03060a;
       --bg-slate: #08101c;
-      --bg-card: rgba(8, 16, 28, 0.88);
+      --bg-card: rgba(8, 16, 28, 0.9);
       --electric-cyan: #00d2ff;
       --electric-blue: #0077ff;
-      --crisp-white: #f4f8ff;
-      --border-glow: rgba(0, 210, 255, 0.28);
+      --ice-white: #f8fbff;
+      --muted-ice: #8ea9c9;
+      --profit-cyan: #00f0ff;
+      --loss-crimson: #ff335f;
+      --warn-amber: #ffb800;
     }
 
     * {
@@ -28,24 +31,21 @@
     }
 
     body {
-      background-color: var(--bg-void);
-      color: var(--crisp-white);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       margin: 0;
-      padding: 0;
+      background-color: var(--bg-void);
+      color: var(--ice-white);
+      font-family: 'Inter', sans-serif;
       overflow-x: hidden;
       min-height: 100vh;
     }
 
     .font-mono-tech {
-      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Subtle Matrix Rain Background */
-    #matrixCanvas {
+    #matrix-canvas {
       position: fixed;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100vw;
       height: 100vh;
       z-index: 0;
@@ -53,73 +53,110 @@
       opacity: 0.22;
     }
 
-    /* Glass & Cyber Cards */
-    .cyber-card {
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        rgba(18, 16, 16, 0) 50%,
+        rgba(0, 0, 0, 0.28) 50%
+      );
+      background-size: 100% 4px;
+    }
+
+    .cyber-panel {
       background: var(--bg-card);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border-glow);
-      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.65), inset 0 0 18px rgba(0, 119, 255, 0.05);
-      border-radius: 14px;
+      border: 1px solid rgba(0, 210, 255, 0.24);
+      box-shadow: 0 0 24px rgba(0, 119, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
-    .cyber-card-active {
-      border-color: #00d2ff;
-      box-shadow: 0 0 22px rgba(0, 210, 255, 0.28), inset 0 0 15px rgba(0, 210, 255, 0.12);
+    .cyber-panel-active {
+      border-color: rgba(0, 210, 255, 0.65);
+      box-shadow: 0 0 28px rgba(0, 210, 255, 0.22), inset 0 0 14px rgba(0, 210, 255, 0.08);
     }
 
-    .glow-text-cyan {
-      color: #00d2ff;
-      text-shadow: 0 0 12px rgba(0, 210, 255, 0.55);
-    }
-
-    .glow-btn-primary {
+    .btn-electric {
       background: linear-gradient(135deg, #0077ff 0%, #00d2ff 100%);
-      color: #03060a;
+      color: #02060c;
       font-weight: 800;
-      box-shadow: 0 0 18px rgba(0, 210, 255, 0.45);
-      transition: all 0.2s ease;
+      box-shadow: 0 0 18px rgba(0, 210, 255, 0.35);
+      transition: all 0.18s ease;
     }
 
-    .glow-btn-primary:active {
+    .btn-electric:active {
       transform: scale(0.98);
-      box-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
     }
 
-    /* Custom Inputs */
+    .btn-outline-cyber {
+      background: rgba(0, 210, 255, 0.06);
+      border: 1px solid rgba(0, 210, 255, 0.32);
+      color: var(--ice-white);
+      transition: all 0.18s ease;
+    }
+
+    .btn-outline-cyber:hover {
+      background: rgba(0, 210, 255, 0.14);
+      border-color: var(--electric-cyan);
+    }
+
     .cyber-input {
-      background-color: #040912;
-      border: 1px solid rgba(0, 210, 255, 0.25);
-      color: #f4f8ff;
-      border-radius: 10px;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      background: rgba(3, 8, 16, 0.92);
+      border: 1px solid rgba(0, 210, 255, 0.28);
+      color: var(--ice-white);
+      font-family: 'JetBrains Mono', monospace;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .cyber-input:focus {
       outline: none;
-      border-color: #00d2ff;
-      box-shadow: 0 0 12px rgba(0, 210, 255, 0.25);
+      border-color: var(--electric-cyan);
+      box-shadow: 0 0 12px rgba(0, 210, 255, 0.28);
     }
 
-    /* Custom Range Slider */
-    input[type="range"] {
-      -webkit-appearance: none;
-      background: #040912;
-      height: 8px;
-      border-radius: 999px;
-      border: 1px solid rgba(0, 210, 255, 0.3);
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #00d2ff;
+    .check-card {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(4, 10, 19, 0.85);
+      transition: all 0.16s ease;
       cursor: pointer;
-      box-shadow: 0 0 10px #00d2ff;
+      user-select: none;
     }
 
-    /* Custom Scrollbar */
+    .check-card.checked {
+      border-color: var(--electric-cyan);
+      background: rgba(0, 210, 255, 0.11);
+      box-shadow: 0 0 16px rgba(0, 210, 255, 0.16);
+    }
+
+    .nav-tab {
+      color: var(--muted-ice);
+      border-top: 2px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .nav-tab.active {
+      color: var(--electric-cyan);
+      border-top-color: var(--electric-cyan);
+      background: linear-gradient(180deg, rgba(0, 210, 255, 0.12) 0%, transparent 100%);
+    }
+
+    .pill-select {
+      border: 1px solid rgba(0, 210, 255, 0.25);
+      background: rgba(5, 12, 22, 0.85);
+      color: var(--muted-ice);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-select.active {
+      border-color: var(--electric-cyan);
+      background: rgba(0, 210, 255, 0.18);
+      color: var(--ice-white);
+      box-shadow: 0 0 12px rgba(0, 210, 255, 0.2);
+    }
+
     ::-webkit-scrollbar {
       width: 5px;
       height: 5px;
@@ -128,1565 +165,1226 @@
       background: #03060a;
     }
     ::-webkit-scrollbar-thumb {
-      background: #0077ff;
-      border-radius: 999px;
-    }
-
-    /* Scanline subtle overlay */
-    .scanlines {
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%);
-      background-size: 100% 4px;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0.35;
-    }
-
-    /* Nav Active Indicator */
-    .nav-btn.active {
-      color: #00d2ff;
-      background: rgba(0, 210, 255, 0.1);
-      border-top: 2px solid #00d2ff;
-      text-shadow: 0 0 10px rgba(0, 210, 255, 0.6);
+      background: rgba(0, 210, 255, 0.35);
+      border-radius: 3px;
     }
   </style>
 </head>
 <body class="pb-24">
-  <!-- Background Matrix Rain & Scanlines -->
-  <canvas id="matrixCanvas"></canvas>
+  <canvas id="matrix-canvas"></canvas>
   <div class="scanlines"></div>
 
-  <!-- Toast Notification Banner (No alert() used) -->
-  <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none transition-all duration-300 opacity-0 -translate-y-4">
-    <div id="toastBox" class="cyber-card border-[#00d2ff] px-4 py-3 flex items-center justify-between shadow-2xl">
-      <div class="flex items-center gap-2.5">
-        <span class="w-2.5 h-2.5 rounded-full bg-[#00d2ff] animate-ping"></span>
-        <span id="toastMessage" class="font-mono-tech text-xs sm:text-sm text-[#f4f8ff] font-semibold">System Ready</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Custom Confirmation Modal (No confirm() used) -->
-  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="cyber-card border-[#00d2ff] max-w-sm w-full p-5 space-y-4">
-      <div class="flex items-center gap-2 text-[#00d2ff] font-mono-tech font-bold text-sm">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-        <span id="confirmTitle">CONFIRM ACTION</span>
-      </div>
-      <p id="confirmText" class="text-sm text-slate-300 leading-relaxed">Are you sure you want to proceed?</p>
-      <div class="flex gap-3 pt-2">
-        <button id="confirmCancelBtn" class="flex-1 py-2.5 rounded-xl border border-slate-700 text-slate-300 font-mono-tech text-xs font-semibold hover:bg-slate-800">CANCEL</button>
-        <button id="confirmProceedBtn" class="flex-1 py-2.5 rounded-xl bg-red-600/90 text-white font-mono-tech text-xs font-bold shadow-lg shadow-red-600/30">PROCEED</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Main App Shell -->
-  <div class="relative z-10 max-w-3xl mx-auto px-3 sm:px-5 pt-4">
-    <!-- Top Header -->
-    <header class="cyber-card px-4 py-3.5 mb-4 flex items-center justify-between">
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 cyber-panel border-x-0 border-t-0 px-4 py-3">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
       <div>
         <div class="flex items-center gap-2">
           <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#00d2ff] shadow-[0_0_10px_#00d2ff]"></span>
-          <h1 class="font-mono-tech text-sm sm:text-base font-extrabold tracking-wider text-[#f4f8ff]">
+          <h1 class="font-mono-tech text-sm sm:text-base font-extrabold tracking-wider text-white">
             SMC MATRIX <span class="text-[#00d2ff]">//</span> TERMINAL
           </h1>
         </div>
-        <p class="font-mono-tech text-[11px] text-slate-400 mt-0.5">
-          POI &rarr; 5M CHoCH &rarr; 3M BB &rarr; 5M BOS
+        <p class="font-mono-tech text-[10px] text-[#8ea9c9] tracking-widest mt-0.5">
+          POI &rarr; SWEEP &rarr; CHoCH/BB &rarr; BOS
         </p>
       </div>
       <div class="text-right">
-        <div id="liveClock" class="font-mono-tech text-xs sm:text-sm font-bold text-[#00d2ff]">00:00:00</div>
-        <div id="activeSessionBadge" class="font-mono-tech text-[10px] px-2 py-0.5 rounded bg-[#0077ff]/20 border border-[#00d2ff]/40 text-[#f4f8ff] inline-block mt-1">
-          ASIAN / LONDON
+        <div id="live-clock" class="font-mono-tech text-xs font-bold text-[#00d2ff]">--:--:--</div>
+        <div id="session-badge" class="font-mono-tech text-[10px] px-2 py-0.5 rounded border border-[#00d2ff]/40 bg-[#00d2ff]/10 text-white inline-block mt-0.5">
+          CHECKING SESSION...
         </div>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <!-- =====================================================================
-         TAB 1: GATEKEEPER (Pre-Trade Checklist & Risk Calculator)
-    ====================================================================== -->
-    <section id="tab-gatekeeper" class="tab-section space-y-4">
-      <!-- Dynamic Readiness Banner -->
-      <div id="readinessBanner" class="cyber-card p-4 border-amber-500/60 bg-amber-950/20 transition-all duration-300">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div id="readinessIcon" class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300 font-mono-tech font-bold text-lg">
-              !
-            </div>
-            <div>
-              <div id="readinessStatus" class="font-mono-tech text-xs sm:text-sm font-extrabold tracking-wide text-amber-300">
-                LOCKED // WAIT FOR CONFLUENCES
-              </div>
-              <div id="readinessSub" class="text-xs text-slate-300 mt-0.5">
-                <span id="checkedCount">0</span>/5 SMC criteria verified. Zero blind entries.
-              </div>
-            </div>
+  <!-- Main Container -->
+  <main class="relative z-10 max-w-3xl mx-auto px-3 sm:px-4 pt-4 space-y-4">
+
+    <!-- ==================== TAB 1: GATEKEEPER ==================== -->
+    <section id="tab-gatekeeper" class="space-y-4">
+      <!-- Status Banner -->
+      <div id="gatekeeper-status-card" class="cyber-panel rounded-xl p-4 transition-all">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <span class="font-mono-tech text-[10px] uppercase tracking-widest text-[#8ea9c9]">EXECUTION CLEARANCE</span>
+            <h2 id="gatekeeper-verdict" class="font-mono-tech text-base sm:text-lg font-extrabold text-[#ff335f] mt-0.5">
+              LOCKED // MISSING CONFLUENCES
+            </h2>
           </div>
-          <button onclick="resetGatekeeper()" class="font-mono-tech text-[11px] px-2.5 py-1.5 rounded-lg border border-slate-700 text-slate-300 hover:border-[#00d2ff] hover:text-[#00d2ff]">
+          <div class="text-right">
+            <span id="confluence-counter" class="font-mono-tech text-2xl font-extrabold text-white">0/6</span>
+            <p class="font-mono-tech text-[10px] text-[#8ea9c9]">CONFIRMED</p>
+          </div>
+        </div>
+        <div class="w-full bg-[#040911] h-2 rounded-full mt-3 overflow-hidden border border-white/10">
+          <div id="confluence-bar" class="h-full bg-gradient-to-r from-[#0077ff] to-[#00d2ff] transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p id="gatekeeper-subtext" class="text-xs text-[#8ea9c9] mt-2.5">
+          Complete all mandatory SMC confirmations below before entering. If price leaves without tapping your POI, let it go (+10 Discipline).
+        </p>
+      </div>
+
+      <!-- Session & Bias Selector -->
+      <div class="cyber-panel rounded-xl p-4 space-y-3">
+        <h3 class="font-mono-tech text-xs font-bold uppercase tracking-wider text-[#00d2ff]">
+          01 // SESSION &amp; HTF ALIGNMENT
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono-tech text-[11px] text-[#8ea9c9] mb-1.5">ACTIVE SESSION</label>
+            <div class="grid grid-cols-3 gap-1.5" id="gk-session-group">
+              <button type="button" data-val="Asian" class="pill-select active font-mono-tech text-xs py-2 rounded-lg font-semibold">ASIAN</button>
+              <button type="button" data-val="London" class="pill-select font-mono-tech text-xs py-2 rounded-lg font-semibold">LONDON</button>
+              <button type="button" data-val="NY Overlap" class="pill-select font-mono-tech text-xs py-2 rounded-lg font-semibold">NY / OVL</button>
+            </div>
+            <p id="session-warning" class="hidden font-mono-tech text-[11px] text-[#ffb800] mt-1.5">
+              ! CAUTION: Outside preferred Asian/London window. Beware NY volatility.
+            </p>
+          </div>
+          <div>
+            <label class="block font-mono-tech text-[11px] text-[#8ea9c9] mb-1.5">TREND ALIGNMENT (4H / 1H)</label>
+            <div class="grid grid-cols-2 gap-1.5" id="gk-bias-group">
+              <button type="button" data-val="HTF Aligned" class="pill-select active font-mono-tech text-xs py-2 rounded-lg font-semibold">HTF ALIGNED</button>
+              <button type="button" data-val="Counter-Trend" class="pill-select font-mono-tech text-xs py-2 rounded-lg font-semibold">COUNTER-TREND</button>
+            </div>
+            <p id="bias-warning" class="hidden font-mono-tech text-[11px] text-[#ffb800] mt-1.5">
+              ! COUNTER-TREND: Use 0.01 lot max &amp; take 70% partials at nearest 4H OB/FVG.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mandatory Confluence Checklist -->
+      <div class="cyber-panel rounded-xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-mono-tech text-xs font-bold uppercase tracking-wider text-[#00d2ff]">
+            02 // MANDATORY SMC CONFLUENCE STACK
+          </h3>
+          <button type="button" id="reset-gatekeeper-btn" class="font-mono-tech text-[11px] text-[#8ea9c9] hover:text-white underline">
             RESET
           </button>
         </div>
-      </div>
 
-      <!-- Session & Alignment Selectors -->
-      <div class="cyber-card p-4 space-y-4">
-        <div>
-          <label class="block font-mono-tech text-[11px] uppercase tracking-wider text-[#00d2ff] mb-2">
-            1. Trading Session Window
-          </label>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" onclick="selectGateSession('Asian')" data-gate-session="Asian" class="gate-session-btn py-2.5 px-2 rounded-xl border border-[#00d2ff] bg-[#00d2ff]/15 text-[#f4f8ff] font-mono-tech text-xs font-bold text-center transition">
-              ASIAN
-              <span class="block text-[9px] font-normal text-[#00d2ff]">PRIME</span>
-            </button>
-            <button type="button" onclick="selectGateSession('London')" data-gate-session="London" class="gate-session-btn py-2.5 px-2 rounded-xl border border-slate-800 bg-[#040912] text-slate-400 font-mono-tech text-xs font-bold text-center transition">
-              LONDON
-              <span class="block text-[9px] font-normal text-[#00d2ff]">PRIME</span>
-            </button>
-            <button type="button" onclick="selectGateSession('NY Overlap')" data-gate-session="NY Overlap" class="gate-session-btn py-2.5 px-2 rounded-xl border border-slate-800 bg-[#040912] text-slate-400 font-mono-tech text-xs font-bold text-center transition">
-              NY SESSION
-              <span class="block text-[9px] font-normal text-amber-400">HIGH VOL //!</span>
-            </button>
+        <div class="space-y-2" id="checklist-items">
+          <div class="check-card rounded-lg p-3 flex items-start gap-3" data-key="poi">
+            <div class="check-box w-5 h-5 rounded border border-[#00d2ff]/50 flex items-center justify-center mt-0.5 shrink-0 font-mono-tech text-xs font-bold text-[#02060c]"></div>
+            <div>
+              <div class="font-mono-tech text-xs font-bold text-white">1. HTF POI TAPPED (1H / 4H VERIFIED)</div>
+              <p class="text-xs text-[#8ea9c9] mt-0.5">Confirmed on 1H/4H chart (never LTF). Price has reached your marked Order Block or FVG.</p>
+            </div>
           </div>
-          <p id="nyWarningNote" class="hidden mt-2 text-[11px] font-mono-tech text-amber-300 bg-amber-950/30 border border-amber-500/40 rounded-lg px-3 py-1.5">
-            [CAUTION] NY Session active: Beware of news spikes &amp; premature stops. Require extra clean 5M BOS.
-          </p>
+
+          <div class="check-card rounded-lg p-3 flex items-start gap-3" data-key="sweep">
+            <div class="check-box w-5 h-5 rounded border border-[#00d2ff]/50 flex items-center justify-center mt-0.5 shrink-0 font-mono-tech text-xs font-bold text-[#02060c]"></div>
+            <div>
+              <div class="font-mono-tech text-xs font-bold text-white">2. LIQUIDITY SWEEP</div>
+              <p class="text-xs text-[#8ea9c9] mt-0.5">Prior HTF or LTF liquidity pool (equal highs/lows or swing points) swept before shift.</p>
+            </div>
+          </div>
+
+          <div class="check-card rounded-lg p-3 flex items-start gap-3" data-key="choch">
+            <div class="check-box w-5 h-5 rounded border border-[#00d2ff]/50 flex items-center justify-center mt-0.5 shrink-0 font-mono-tech text-xs font-bold text-[#02060c]"></div>
+            <div>
+              <div class="font-mono-tech text-xs font-bold text-white">3. CHANGE OF CHARACTER (1M / 3M / 5M CHoCH)</div>
+              <p class="text-xs text-[#8ea9c9] mt-0.5">Initial lower-timeframe market structure shift confirmed inside the POI after sweep.</p>
+            </div>
+          </div>
+
+          <div class="check-card rounded-lg p-3 flex items-start gap-3" data-key="bb">
+            <div class="check-box w-5 h-5 rounded border border-[#00d2ff]/50 flex items-center justify-center mt-0.5 shrink-0 font-mono-tech text-xs font-bold text-[#02060c]"></div>
+            <div>
+              <div class="font-mono-tech text-xs font-bold text-white">4. BREAKER BLOCK (BB) VALIDATION</div>
+              <p class="text-xs text-[#8ea9c9] mt-0.5">Failed opposing swing/order block broken and respected as clean mitigation zone.</p>
+            </div>
+          </div>
+
+          <div class="check-card rounded-lg p-3 flex items-start gap-3" data-key="bos">
+            <div class="check-box w-5 h-5 rounded border border-[#00d2ff]/50 flex items-center justify-center mt-0.5 shrink-0 font-mono-tech text-xs font-bold text-[#02060c]"></div>
+            <div>
+              <div class="font-mono-tech text-xs font-bold text-white">5. BREAK OF STRUCTURE (BOS)</div>
+              <p class="text-xs text-[#8ea9c9] mt-0.5">Confirmed continuation breakout of key structure validating directional momentum.</p>
+            </div>
+          </div>
+
+          <div class="check-card rounded-lg p-3 flex items-start gap-3" data-key="plan">
+            <div class="check-box w-5 h-5 rounded border border-[#00d2ff]/50 flex items-center justify-center mt-0.5 shrink-0 font-mono-tech text-xs font-bold text-[#02060c]"></div>
+            <div>
+              <div class="font-mono-tech text-xs font-bold text-white">6. PARTIALS &amp; STRUCTURE TRAIL DEFINED</div>
+              <p class="text-xs text-[#8ea9c9] mt-0.5">50–70% partial at 1:2/1:3 RR + SL to BE; trail behind 5M/15M swings (no early panic exit).</p>
+            </div>
+          </div>
         </div>
-
-        <div>
-          <label class="block font-mono-tech text-[11px] uppercase tracking-wider text-[#00d2ff] mb-2">
-            2. Structure Alignment (HTF vs LTF)
-          </label>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="selectGateAlignment('HTF Aligned')" data-gate-align="HTF Aligned" class="gate-align-btn py-2.5 px-3 rounded-xl border border-[#00d2ff] bg-[#00d2ff]/15 text-[#f4f8ff] font-mono-tech text-xs font-bold text-center transition">
-              HTF + LTF ALIGNED
-              <span class="block text-[10px] font-normal text-[#00d2ff]">Full Target Runner</span>
-            </button>
-            <button type="button" onclick="selectGateAlignment('Counter-Trend')" data-gate-align="Counter-Trend" class="gate-align-btn py-2.5 px-3 rounded-xl border border-slate-800 bg-[#040912] text-slate-400 font-mono-tech text-xs font-bold text-center transition">
-              COUNTER-TREND (1H vs 4H)
-              <span class="block text-[10px] font-normal text-amber-300">Take Partials @ 1:2 RR</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5-Step SMC Confluence Stack -->
-      <div class="cyber-card p-4 space-y-2.5">
-        <div class="flex items-center justify-between mb-1">
-          <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#00d2ff]">
-            3. Mandatory SMC Confluence Stack
-          </span>
-          <span class="font-mono-tech text-[10px] text-slate-400">TAP TO VERIFY</span>
-        </div>
-
-        <label class="confluence-item flex items-center gap-3 p-3 rounded-xl bg-[#040912] border border-slate-800 cursor-pointer transition hover:border-[#00d2ff]/50">
-          <input type="checkbox" class="gate-check w-5 h-5 accent-[#00d2ff] rounded" data-conf="POI" onchange="updateGatekeeper()" />
-          <div class="flex-1">
-            <div class="font-mono-tech text-xs sm:text-sm font-bold text-[#f4f8ff]">1. POI Tapped (1H / 15M OB or FVG)</div>
-            <div class="text-[11px] text-slate-400">Price reached your marked zone. Never chase mid-range.</div>
-          </div>
-        </label>
-
-        <label class="confluence-item flex items-center gap-3 p-3 rounded-xl bg-[#040912] border border-slate-800 cursor-pointer transition hover:border-[#00d2ff]/50">
-          <input type="checkbox" class="gate-check w-5 h-5 accent-[#00d2ff] rounded" data-conf="5M CHoCH" onchange="updateGatekeeper()" />
-          <div class="flex-1">
-            <div class="font-mono-tech text-xs sm:text-sm font-bold text-[#f4f8ff]">2. 5M CHoCH Confirmed</div>
-            <div class="text-[11px] text-slate-400">Initial character shift inside the higher-timeframe POI.</div>
-          </div>
-        </label>
-
-        <label class="confluence-item flex items-center gap-3 p-3 rounded-xl bg-[#040912] border border-slate-800 cursor-pointer transition hover:border-[#00d2ff]/50">
-          <input type="checkbox" class="gate-check w-5 h-5 accent-[#00d2ff] rounded" data-conf="3M BB" onchange="updateGatekeeper()" />
-          <div class="flex-1">
-            <div class="font-mono-tech text-xs sm:text-sm font-bold text-[#f4f8ff]">3. 3M Breaker Block (BB) Mitigated</div>
-            <div class="text-[11px] text-slate-400">Failed swing broken and retested cleanly on 3M chart.</div>
-          </div>
-        </label>
-
-        <label class="confluence-item flex items-center gap-3 p-3 rounded-xl bg-[#040912] border border-slate-800 cursor-pointer transition hover:border-[#00d2ff]/50">
-          <input type="checkbox" class="gate-check w-5 h-5 accent-[#00d2ff] rounded" data-conf="5M BOS" onchange="updateGatekeeper()" />
-          <div class="flex-1">
-            <div class="font-mono-tech text-xs sm:text-sm font-bold text-[#f4f8ff]">4. 5M BOS Confirmed</div>
-            <div class="text-[11px] text-slate-400">Structural continuation break confirming candle direction.</div>
-          </div>
-        </label>
-
-        <label class="confluence-item flex items-center gap-3 p-3 rounded-xl bg-[#040912] border border-slate-800 cursor-pointer transition hover:border-[#00d2ff]/50">
-          <input type="checkbox" class="gate-check w-5 h-5 accent-[#00d2ff] rounded" data-conf="Zero FOMO" onchange="updateGatekeeper()" />
-          <div class="flex-1">
-            <div class="font-mono-tech text-xs sm:text-sm font-bold text-[#f4f8ff]">5. Zero FOMO / Fixed Risk Sizing</div>
-            <div class="text-[11px] text-slate-400">Calm mindset. Partials planned at 1:2–1:3 RR; trail 5M/15M swings.</div>
-          </div>
-        </label>
       </div>
 
       <!-- Position Size & Risk Calculator -->
-      <div class="cyber-card p-4 space-y-3.5">
-        <div class="flex items-center justify-between">
-          <span class="font-mono-tech text-[11px] uppercase tracking-wider text-[#00d2ff]">
-            4. Position &amp; Risk Calculator
-          </span>
-          <span class="font-mono-tech text-[10px] text-slate-400">MT5 MICRO / STANDARD</span>
-        </div>
-
+      <div class="cyber-panel rounded-xl p-4 space-y-3">
+        <h3 class="font-mono-tech text-xs font-bold uppercase tracking-wider text-[#00d2ff]">
+          03 // MT5 RISK &amp; R:R CALCULATOR
+        </h3>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           <div>
-            <label class="block font-mono-tech text-[10px] text-slate-400 mb-1">PAIR</label>
-            <select id="calcPair" onchange="calculateRisk()" class="cyber-input w-full px-2.5 py-2 font-mono-tech text-xs">
+            <label class="block font-mono-tech text-[10px] text-[#8ea9c9] mb-1">PAIR</label>
+            <select id="calc-pair" class="cyber-input w-full rounded-lg px-2.5 py-2 text-xs">
               <option value="XAUUSD">XAUUSD</option>
               <option value="BTCUSD">BTCUSD</option>
               <option value="AUDCAD">AUDCAD</option>
               <option value="AUDCHF">AUDCHF</option>
+              <option value="EURUSD">EURUSD</option>
+              <option value="GBPUSD">GBPUSD</option>
             </select>
           </div>
           <div>
-            <label class="block font-mono-tech text-[10px] text-slate-400 mb-1">BALANCE ($)</label>
-            <input type="number" id="calcBalance" value="200" min="1" step="any" oninput="calculateRisk()" class="cyber-input w-full px-2.5 py-2 font-mono-tech text-xs" />
+            <label class="block font-mono-tech text-[10px] text-[#8ea9c9] mb-1">LOT SIZE</label>
+            <input type="number" id="calc-lot" step="0.01" value="0.02" class="cyber-input w-full rounded-lg px-2.5 py-2 text-xs" />
           </div>
           <div>
-            <label class="block font-mono-tech text-[10px] text-slate-400 mb-1">RISK (%)</label>
-            <input type="number" id="calcRiskPct" value="2.5" min="0.1" max="100" step="0.1" oninput="calculateRisk()" class="cyber-input w-full px-2.5 py-2 font-mono-tech text-xs" />
+            <label class="block font-mono-tech text-[10px] text-[#8ea9c9] mb-1">SL DISTANCE (PIPS/PTS)</label>
+            <input type="number" id="calc-sl" step="1" value="50" class="cyber-input w-full rounded-lg px-2.5 py-2 text-xs" />
           </div>
           <div>
-            <label class="block font-mono-tech text-[10px] text-slate-400 mb-1">SL (PIPS/PTS)</label>
-            <input type="number" id="calcSL" value="25" min="0.1" step="any" oninput="calculateRisk()" class="cyber-input w-full px-2.5 py-2 font-mono-tech text-xs" />
+            <label class="block font-mono-tech text-[10px] text-[#8ea9c9] mb-1">TP DISTANCE (PIPS/PTS)</label>
+            <input type="number" id="calc-tp" step="1" value="150" class="cyber-input w-full rounded-lg px-2.5 py-2 text-xs" />
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-2 pt-1">
-          <div class="p-2.5 rounded-xl bg-[#040912] border border-[#0077ff]/30 text-center">
-            <div class="font-mono-tech text-[10px] text-slate-400">RISK AMOUNT</div>
-            <div id="calcRiskDollar" class="font-mono-tech text-sm sm:text-base font-extrabold text-[#f4f8ff] mt-0.5">$5.00</div>
+        <div class="grid grid-cols-3 gap-2 bg-[#030812] border border-[#00d2ff]/20 rounded-lg p-3 text-center">
+          <div>
+            <span class="block font-mono-tech text-[10px] text-[#8ea9c9]">EST. RISK</span>
+            <span id="calc-risk-usd" class="font-mono-tech text-sm font-bold text-[#ff335f]">$10.00</span>
           </div>
-          <div class="p-2.5 rounded-xl bg-[#040912] border border-[#00d2ff]/50 text-center">
-            <div class="font-mono-tech text-[10px] text-[#00d2ff]">SUGGESTED LOT</div>
-            <div id="calcLotSize" class="font-mono-tech text-sm sm:text-base font-extrabold glow-text-cyan mt-0.5">0.02</div>
+          <div>
+            <span class="block font-mono-tech text-[10px] text-[#8ea9c9]">EST. REWARD</span>
+            <span id="calc-reward-usd" class="font-mono-tech text-sm font-bold text-[#00f0ff]">$30.00</span>
           </div>
-          <div class="p-2.5 rounded-xl bg-[#040912] border border-[#0077ff]/30 text-center">
-            <div class="font-mono-tech text-[10px] text-slate-400">1:3 RR TARGET</div>
-            <div id="calcTargetDollar" class="font-mono-tech text-sm sm:text-base font-extrabold text-emerald-400 mt-0.5">+$15.00</div>
+          <div>
+            <span class="block font-mono-tech text-[10px] text-[#8ea9c9]">R:R RATIO</span>
+            <span id="calc-rr" class="font-mono-tech text-sm font-bold text-white">1 : 3.0</span>
           </div>
         </div>
 
-        <button onclick="sendSetupToJournal()" class="w-full py-3 rounded-xl glow-btn-primary font-mono-tech text-xs sm:text-sm tracking-wider uppercase">
-          SEND SETUP TO JOURNAL &rarr;
-        </button>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+          <button type="button" id="send-to-journal-btn" class="btn-electric font-mono-tech text-xs py-3 rounded-lg uppercase tracking-wider">
+            LOG EXECUTED SETUP &rarr;
+          </button>
+          <button type="button" id="log-notrade-btn" class="btn-outline-cyber font-mono-tech text-xs py-3 rounded-lg uppercase tracking-wider">
+            LOG +10 DISCIPLINE (NO TRADE)
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- =====================================================================
-         TAB 2: TERMINAL (Profitability & Analytics Dashboard)
-    ====================================================================== -->
-    <section id="tab-terminal" class="tab-section hidden space-y-4">
-      <!-- Top 4 KPI Cards -->
+    <!-- ==================== TAB 2: TERMINAL (ANALYTICS) ==================== -->
+    <section id="tab-terminal" class="hidden space-y-4">
+      <!-- Primary KPI Grid -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <div class="cyber-card p-3.5">
-          <div class="font-mono-tech text-[10px] text-slate-400 uppercase">Net P&amp;L</div>
-          <div id="kpiNetPnl" class="font-mono-tech text-lg sm:text-xl font-extrabold text-[#00d2ff] mt-1">+$7.00</div>
-          <div id="kpiTradeCount" class="font-mono-tech text-[10px] text-slate-400 mt-1">4 Executed Trades</div>
+        <div class="cyber-panel rounded-xl p-3.5">
+          <span class="font-mono-tech text-[10px] text-[#8ea9c9] uppercase">NET P&amp;L</span>
+          <div id="kpi-net-pnl" class="font-mono-tech text-xl font-extrabold text-[#00f0ff] mt-1">$0.00</div>
+          <span id="kpi-trade-count" class="font-mono-tech text-[10px] text-[#8ea9c9]">0 Executed</span>
         </div>
-        <div class="cyber-card p-3.5">
-          <div class="font-mono-tech text-[10px] text-slate-400 uppercase">Win Rate</div>
-          <div id="kpiWinRate" class="font-mono-tech text-lg sm:text-xl font-extrabold text-[#f4f8ff] mt-1">33.3%</div>
-          <div id="kpiWinLossRatio" class="font-mono-tech text-[10px] text-slate-400 mt-1">1W / 2L / 1 Open</div>
+        <div class="cyber-panel rounded-xl p-3.5">
+          <span class="font-mono-tech text-[10px] text-[#8ea9c9] uppercase">WIN RATE</span>
+          <div id="kpi-win-rate" class="font-mono-tech text-xl font-extrabold text-white mt-1">0%</div>
+          <span id="kpi-wl-split" class="font-mono-tech text-[10px] text-[#8ea9c9]">0W / 0L</span>
         </div>
-        <div class="cyber-card p-3.5">
-          <div class="font-mono-tech text-[10px] text-slate-400 uppercase">Profit Factor</div>
-          <div id="kpiProfitFactor" class="font-mono-tech text-lg sm:text-xl font-extrabold text-[#00d2ff] mt-1">1.47</div>
-          <div class="font-mono-tech text-[10px] text-slate-400 mt-1">Gross Win / Loss</div>
+        <div class="cyber-panel rounded-xl p-3.5">
+          <span class="font-mono-tech text-[10px] text-[#8ea9c9] uppercase">PROFIT FACTOR</span>
+          <div id="kpi-pf" class="font-mono-tech text-xl font-extrabold text-[#00d2ff] mt-1">0.00</div>
+          <span id="kpi-avg-rr" class="font-mono-tech text-[10px] text-[#8ea9c9]">Avg W/L: $0/$0</span>
         </div>
-        <div class="cyber-card p-3.5">
-          <div class="font-mono-tech text-[10px] text-slate-400 uppercase">On-Plan Rate</div>
-          <div id="kpiCompliance" class="font-mono-tech text-lg sm:text-xl font-extrabold text-emerald-400 mt-1">66.7%</div>
-          <div id="kpiComplianceSub" class="font-mono-tech text-[10px] text-slate-400 mt-1">4/6 Logs Disciplined</div>
+        <div class="cyber-panel rounded-xl p-3.5">
+          <span class="font-mono-tech text-[10px] text-[#8ea9c9] uppercase">PLAN COMPLIANCE</span>
+          <div id="kpi-compliance" class="font-mono-tech text-xl font-extrabold text-white mt-1">0%</div>
+          <span id="kpi-discipline-pts" class="font-mono-tech text-[10px] text-[#00d2ff]">0 No-Trade Saves</span>
         </div>
       </div>
 
       <!-- Early Exit & Money Left on Table Tracker -->
-      <div class="cyber-card p-4 border-[#00d2ff]/40">
-        <div class="flex items-center justify-between mb-2">
-          <span class="font-mono-tech text-xs font-bold text-[#00d2ff] uppercase tracking-wider">
-            EARLY EXIT &amp; RUNNER EFFICIENCY TRACKER
-          </span>
-          <span class="font-mono-tech text-[10px] px-2 py-0.5 rounded bg-[#0077ff]/20 text-[#00d2ff]">
-            PARTIALS + TRAIL
-          </span>
+      <div class="cyber-panel rounded-xl p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-mono-tech text-xs font-bold uppercase tracking-wider text-[#00d2ff]">
+            RUNNER EFFICIENCY // REALIZED VS. POTENTIAL MAX
+          </h3>
+          <span id="capture-rate-badge" class="font-mono-tech text-xs font-bold text-white">0% CAPTURED</span>
         </div>
-        <div class="grid grid-cols-3 gap-2 text-center my-2">
-          <div class="p-2.5 rounded-xl bg-[#040912] border border-slate-800">
-            <div class="font-mono-tech text-[10px] text-slate-400">REALIZED WINS</div>
-            <div id="eeRealized" class="font-mono-tech text-sm sm:text-base font-bold text-[#f4f8ff] mt-0.5">$22.00</div>
+        <div class="grid grid-cols-2 gap-3 text-xs font-mono-tech">
+          <div class="bg-[#030812] p-2.5 rounded-lg border border-white/10">
+            <span class="text-[#8ea9c9] text-[10px] block">REALIZED WINS</span>
+            <span id="realized-wins-val" class="text-sm font-bold text-[#00f0ff]">$0.00</span>
           </div>
-          <div class="p-2.5 rounded-xl bg-[#040912] border border-slate-800">
-            <div class="font-mono-tech text-[10px] text-slate-400">POTENTIAL MAX</div>
-            <div id="eePotential" class="font-mono-tech text-sm sm:text-base font-bold text-[#00d2ff] mt-0.5">$90.00</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-[#040912] border border-amber-500/30">
-            <div class="font-mono-tech text-[10px] text-amber-300">UNCAPTURED</div>
-            <div id="eeLeftOnTable" class="font-mono-tech text-sm sm:text-base font-bold text-amber-300 mt-0.5">$68.00</div>
+          <div class="bg-[#030812] p-2.5 rounded-lg border border-white/10">
+            <span class="text-[#8ea9c9] text-[10px] block">POTENTIAL AT TARGET</span>
+            <span id="potential-wins-val" class="text-sm font-bold text-white">$0.00</span>
           </div>
         </div>
-        <div class="w-full bg-[#040912] h-2.5 rounded-full overflow-hidden border border-slate-800 mt-2">
-          <div id="eeCaptureBar" class="h-full bg-gradient-to-r from-[#0077ff] to-[#00d2ff] transition-all duration-500" style="width: 24%;"></div>
+        <p id="runner-insight" class="text-xs text-[#8ea9c9]">
+          Track Potential Max P&amp;L on winning trades to measure how much profit early exits leave behind.
+        </p>
+      </div>
+
+      <!-- Equity Curve Canvas -->
+      <div class="cyber-panel rounded-xl p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="font-mono-tech text-xs font-bold uppercase tracking-wider text-[#00d2ff]">
+            CUMULATIVE EQUITY CURVE ($)
+          </h3>
+          <span class="font-mono-tech text-[10px] text-[#8ea9c9]">CHRONOLOGICAL</span>
         </div>
-        <div class="flex justify-between font-mono-tech text-[10px] text-slate-400 mt-1">
-          <span>Capture Efficiency: <strong id="eeCapturePct" class="text-[#00d2ff]">24.4%</strong></span>
-          <span>Includes missed non-chased setups</span>
+        <div class="w-full h-48 bg-[#03070e] rounded-lg border border-[#00d2ff]/20 p-2 relative">
+          <canvas id="equity-canvas" class="w-full h-full"></canvas>
         </div>
       </div>
 
-      <!-- Interactive Equity Curve Chart -->
-      <div class="cyber-card p-4">
-        <div class="flex items-center justify-between mb-3">
-          <div>
-            <h2 class="font-mono-tech text-xs sm:text-sm font-bold text-[#f4f8ff] uppercase">CUMULATIVE EQUITY CURVE ($)</h2>
-            <p class="text-[11px] text-slate-400">Tap or hover any node to inspect trade P&amp;L</p>
-          </div>
-          <div id="chartHoverReadout" class="font-mono-tech text-xs font-bold text-[#00d2ff] bg-[#040912] px-2.5 py-1 rounded-lg border border-[#00d2ff]/30">
-            NET: +$7.00
-          </div>
-        </div>
-        <div class="relative w-full h-52 sm:h-60 bg-[#040912] rounded-xl border border-slate-800/90 p-2">
-          <canvas id="equityCanvas"></canvas>
-        </div>
-      </div>
-
-      <!-- Session & Setup Alignment Breakdown -->
+      <!-- Edge Breakdown: On-Plan vs Off-Plan & Session -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div class="cyber-card p-4 space-y-2.5">
-          <div class="font-mono-tech text-xs font-bold text-[#00d2ff] uppercase">SESSION PERFORMANCE</div>
-          <div id="sessionBreakdownList" class="space-y-2 font-mono-tech text-xs"></div>
+        <div class="cyber-panel rounded-xl p-4 space-y-2.5">
+          <h3 class="font-mono-tech text-xs font-bold uppercase tracking-wider text-[#00d2ff]">
+            DISCIPLINE EDGE (ON-PLAN VS OFF)
+          </h3>
+          <div id="plan-breakdown-list" class="space-y-2 text-xs font-mono-tech"></div>
         </div>
-        <div class="cyber-card p-4 space-y-2.5">
-          <div class="font-mono-tech text-xs font-bold text-[#00d2ff] uppercase">ALIGNMENT &amp; PLAN SPLIT</div>
-          <div id="alignmentBreakdownList" class="space-y-2 font-mono-tech text-xs"></div>
+        <div class="cyber-panel rounded-xl p-4 space-y-2.5">
+          <h3 class="font-mono-tech text-xs font-bold uppercase tracking-wider text-[#00d2ff]">
+            SESSION &amp; BIAS PERFORMANCE
+          </h3>
+          <div id="session-breakdown-list" class="space-y-2 text-xs font-mono-tech"></div>
         </div>
       </div>
     </section>
 
-    <!-- =====================================================================
-         TAB 3: JOURNAL (Log & History)
-    ====================================================================== -->
-    <section id="tab-journal" class="tab-section hidden space-y-4">
-      <!-- Toggle New Entry Form Button -->
+    <!-- ==================== TAB 3: JOURNAL ==================== -->
+    <section id="tab-journal" class="hidden space-y-4">
       <div class="flex items-center justify-between gap-2">
-        <button id="toggleFormBtn" onclick="toggleJournalForm()" class="flex-1 py-3 px-4 rounded-xl glow-btn-primary font-mono-tech text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2">
-          <span>+ LOG NEW TRADE / NO-TRADE</span>
+        <button type="button" id="open-new-entry-btn" class="btn-electric font-mono-tech text-xs px-4 py-2.5 rounded-lg uppercase tracking-wider w-full">
+          + LOG NEW TRADE / NO-TRADE
         </button>
       </div>
 
-      <!-- Collapsible Trade Entry Form -->
-      <form id="journalForm" onsubmit="saveJournalEntry(event)" class="cyber-card p-4 space-y-3.5 hidden border-[#00d2ff]">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-          <span id="formHeaderTitle" class="font-mono-tech text-xs sm:text-sm font-bold text-[#00d2ff]">NEW EXECUTION LOG</span>
-          <button type="button" onclick="cancelEditForm()" class="font-mono-tech text-xs text-slate-400 hover:text-white">CLOSE [X]</button>
+      <!-- Filters -->
+      <div class="flex gap-1.5 overflow-x-auto pb-1">
+        <button type="button" data-filter="ALL" class="journal-filter pill-select active font-mono-tech text-[11px] px-3 py-1.5 rounded-lg shrink-0">ALL LOGS</button>
+        <button type="button" data-filter="ON_PLAN" class="journal-filter pill-select font-mono-tech text-[11px] px-3 py-1.5 rounded-lg shrink-0">ON-PLAN (A+)</button>
+        <button type="button" data-filter="OFF_PLAN" class="journal-filter pill-select font-mono-tech text-[11px] px-3 py-1.5 rounded-lg shrink-0">OFF-PLAN</button>
+        <button type="button" data-filter="NO_TRADE" class="journal-filter pill-select font-mono-tech text-[11px] px-3 py-1.5 rounded-lg shrink-0">NO-TRADE / DISCIPLINE</button>
+      </div>
+
+      <!-- Journal Feed -->
+      <div id="journal-list" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 4: BACKUP & RULES ==================== -->
+    <section id="tab-backup" class="hidden space-y-4">
+      <div class="cyber-panel rounded-xl p-4 space-y-3">
+        <h3 class="font-mono-tech text-xs font-bold uppercase tracking-wider text-[#00d2ff]">
+          DATA SYNC &amp; BACKUP (PHONE &harr; TABLET)
+        </h3>
+        <p class="text-xs text-[#8ea9c9] leading-relaxed">
+          Your journal is stored privately inside this browser's local storage. Export a JSON backup file to transfer logs between your phone and tablet or save to Google Drive.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <button type="button" id="export-json-btn" class="btn-electric font-mono-tech text-xs py-3 rounded-lg uppercase">
+            EXPORT BACKUP (.JSON)
+          </button>
+          <label class="btn-outline-cyber font-mono-tech text-xs py-3 rounded-lg uppercase text-center cursor-pointer block">
+            IMPORT BACKUP (.JSON)
+            <input type="file" id="import-json-input" accept=".json" class="hidden" />
+          </label>
         </div>
+      </div>
 
-        <input type="hidden" id="editEntryId" value="" />
+      <div class="cyber-panel rounded-xl p-4 space-y-2.5">
+        <h3 class="font-mono-tech text-xs font-bold uppercase tracking-wider text-[#00d2ff]">
+          CORE SMC EXECUTION PROTOCOL
+        </h3>
+        <ul class="text-xs text-[#8ea9c9] space-y-2 font-mono-tech">
+          <li><span class="text-white font-bold">1. SESSION:</span> Focus Asian &amp; London sessions. Avoid impulsive NY opens.</li>
+          <li><span class="text-white font-bold">2. HTF POI:</span> Mark 1H/4H OB or FVG on the right timeframe. No chasing.</li>
+          <li><span class="text-white font-bold">3. SWEEP:</span> Wait for prior HTF/LTF liquidity pool sweep before entry shift.</li>
+          <li><span class="text-white font-bold">4. TRIGGER:</span> 1m/3m/5m CHoCH &rarr; Breaker Block (BB) &rarr; BOS confirmation.</li>
+          <li><span class="text-white font-bold">5. RUNNERS:</span> Take 50–70% partials at 1:2/1:3 RR, SL to BE, trail 5M/15M structure.</li>
+        </ul>
+      </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+      <div class="cyber-panel rounded-xl p-4 border-[#ff335f]/30">
+        <div class="flex items-center justify-between">
           <div>
-            <label class="block font-mono-tech text-[10px] text-slate-400 mb-1">DATE</label>
-            <input type="date" id="entryDate" required class="cyber-input w-full px-2.5 py-2 font-mono-tech text-xs" />
+            <h4 class="font-mono-tech text-xs font-bold text-[#ff335f]">RESET DEMO / SAMPLE DATA</h4>
+            <p class="text-[11px] text-[#8ea9c9] mt-0.5">Restore your pre-loaded 11-27 to 12-04 journal logs.</p>
+          </div>
+          <button type="button" id="restore-defaults-btn" class="font-mono-tech text-[11px] px-3 py-2 rounded border border-[#ff335f]/50 text-[#ff335f] hover:bg-[#ff335f]/10">
+            RESTORE
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-30 cyber-panel border-x-0 border-b-0">
+    <div class="max-w-3xl mx-auto grid grid-cols-4">
+      <button type="button" data-tab="gatekeeper" class="nav-tab active py-2.5 flex flex-col items-center justify-center gap-1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+        <span class="font-mono-tech text-[10px] font-bold">GATEKEEPER</span>
+      </button>
+      <button type="button" data-tab="terminal" class="nav-tab py-2.5 flex flex-col items-center justify-center gap-1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
+        <span class="font-mono-tech text-[10px] font-bold">TERMINAL</span>
+      </button>
+      <button type="button" data-tab="journal" class="nav-tab py-2.5 flex flex-col items-center justify-center gap-1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span class="font-mono-tech text-[10px] font-bold">JOURNAL</span>
+      </button>
+      <button type="button" data-tab="backup" class="nav-tab py-2.5 flex flex-col items-center justify-center gap-1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
+        <span class="font-mono-tech text-[10px] font-bold">BACKUP</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Trade Entry Modal -->
+  <div id="entry-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm overflow-y-auto p-3 sm:p-5">
+    <div class="max-w-lg mx-auto cyber-panel cyber-panel-active rounded-xl p-4 sm:p-5 my-4 space-y-3.5">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+        <h3 id="modal-title" class="font-mono-tech text-sm font-extrabold text-[#00d2ff]">LOG EXECUTION ENTRY</h3>
+        <button type="button" id="close-modal-btn" class="font-mono-tech text-xs text-[#8ea9c9] hover:text-white px-2 py-1">[ESC / X]</button>
+      </div>
+
+      <form id="trade-form" class="space-y-3">
+        <input type="hidden" id="entry-id" />
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-mono-tech text-[10px] text-[#8ea9c9] mb-1">DATE</label>
+            <input type="date" id="entry-date" required class="cyber-input w-full rounded-lg px-2.5 py-2 text-xs" />
           </div>
           <div>
-            <label class="block font-mono-tech text-[10px] text-slate-400 mb-1">PAIR / ASSET</label>
-            <select id="entryPair" class="cyber-input w-full px-2.5 py-2 font-mono-tech text-xs">
-              <option value="XAUUSD">XAUUSD</option>
-              <option value="BTCUSD">BTCUSD</option>
-              <option value="AUDCAD">AUDCAD</option>
-              <option value="AUDCHF">AUDCHF</option>
-              <option value="OTHER">OTHER</option>
+            <label class="block font-mono-tech text-[10px] text-[#8ea9c9] mb-1">ENTRY TYPE</label>
+            <select id="entry-type" class="cyber-input w-full rounded-lg px-2.5 py-2 text-xs">
+              <option value="TRADE">EXECUTED TRADE</option>
+              <option value="NO_TRADE">NO TRADE (+DISCIPLINE)</option>
             </select>
           </div>
-          <div class="col-span-2 sm:col-span-1">
-            <label class="block font-mono-tech text-[10px] text-slate-400 mb-1">SESSION</label>
-            <select id="entrySession" class="cyber-input w-full px-2.5 py-2 font-mono-tech text-xs">
-              <option value="Asian">Asian Session</option>
-              <option value="London">London Session</option>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block font-mono-tech text-[10px] text-[#8ea9c9] mb-1">PAIR</label>
+            <input type="text" id="entry-pair" value="BTCUSD" required class="cyber-input w-full rounded-lg px-2.5 py-2 text-xs uppercase" />
+          </div>
+          <div>
+            <label class="block font-mono-tech text-[10px] text-[#8ea9c9] mb-1">DIRECTION</label>
+            <select id="entry-dir" class="cyber-input w-full rounded-lg px-2.5 py-2 text-xs">
+              <option value="LONG">LONG</option>
+              <option value="SHORT">SHORT</option>
+              <option value="NONE">NONE</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-mono-tech text-[10px] text-[#8ea9c9] mb-1">SESSION</label>
+            <select id="entry-session" class="cyber-input w-full rounded-lg px-2.5 py-2 text-xs">
+              <option value="Asian">Asian</option>
+              <option value="London">London</option>
               <option value="NY Overlap">NY Overlap</option>
             </select>
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-2.5">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block font-mono-tech text-[10px] text-slate-400 mb-1">DIRECTION</label>
-            <select id="entryDirection" class="cyber-input w-full px-2.5 py-2 font-mono-tech text-xs">
-              <option value="Long">Long (Buy)</option>
-              <option value="Short">Short (Sell)</option>
-              <option value="No Trade">No Trade / Missed</option>
-            </select>
-          </div>
-          <div>
-            <label class="block font-mono-tech text-[10px] text-slate-400 mb-1">ALIGNMENT</label>
-            <select id="entryAlignment" class="cyber-input w-full px-2.5 py-2 font-mono-tech text-xs">
+            <label class="block font-mono-tech text-[10px] text-[#8ea9c9] mb-1">ALIGNMENT</label>
+            <select id="entry-bias" class="cyber-input w-full rounded-lg px-2.5 py-2 text-xs">
               <option value="HTF Aligned">HTF Aligned</option>
               <option value="Counter-Trend">Counter-Trend</option>
             </select>
           </div>
           <div>
-            <label class="block font-mono-tech text-[10px] text-slate-400 mb-1">PLAN STATUS</label>
-            <select id="entryOnPlan" class="cyber-input w-full px-2.5 py-2 font-mono-tech text-xs">
-              <option value="true">On-Plan (A+)</option>
-              <option value="false">Off-Plan / Gamble</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Confluences Hit Checkboxes -->
-        <div>
-          <label class="block font-mono-tech text-[10px] text-[#00d2ff] mb-1.5">CONFLUENCES HIT</label>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <label class="flex items-center gap-2 p-2 rounded-lg bg-[#040912] border border-slate-800 text-xs font-mono-tech cursor-pointer">
-              <input type="checkbox" value="POI" class="entry-conf accent-[#00d2ff]" /> POI Tapped
-            </label>
-            <label class="flex items-center gap-2 p-2 rounded-lg bg-[#040912] border border-slate-800 text-xs font-mono-tech cursor-pointer">
-              <input type="checkbox" value="5M CHoCH" class="entry-conf accent-[#00d2ff]" /> 5M CHoCH
-            </label>
-            <label class="flex items-center gap-2 p-2 rounded-lg bg-[#040912] border border-slate-800 text-xs font-mono-tech cursor-pointer">
-              <input type="checkbox" value="3M BB" class="entry-conf accent-[#00d2ff]" /> 3M BB
-            </label>
-            <label class="flex items-center gap-2 p-2 rounded-lg bg-[#040912] border border-slate-800 text-xs font-mono-tech cursor-pointer">
-              <input type="checkbox" value="5M BOS" class="entry-conf accent-[#00d2ff]" /> 5M BOS
-            </label>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-3 gap-2.5">
-          <div>
-            <label class="block font-mono-tech text-[10px] text-slate-400 mb-1">ACTUAL P&amp;L ($)</label>
-            <input type="number" id="entryPnl" step="any" value="0" required class="cyber-input w-full px-2.5 py-2 font-mono-tech text-xs" />
-          </div>
-          <div>
-            <label class="block font-mono-tech text-[10px] text-slate-400 mb-1">POTENTIAL MAX ($)</label>
-            <input type="number" id="entryPotential" step="any" value="0" class="cyber-input w-full px-2.5 py-2 font-mono-tech text-xs" />
-          </div>
-          <div>
-            <label class="block font-mono-tech text-[10px] text-slate-400 mb-1">TRADE STATUS</label>
-            <select id="entryStatus" class="cyber-input w-full px-2.5 py-2 font-mono-tech text-xs">
-              <option value="Closed">Closed</option>
-              <option value="Open">Still Open</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
-          <div>
-            <label class="block font-mono-tech text-[10px] text-slate-400 mb-1">EMOTION / MINDSET TAG</label>
-            <select id="entryEmotion" class="cyber-input w-full px-2.5 py-2 font-mono-tech text-xs">
+            <label class="block font-mono-tech text-[10px] text-[#8ea9c9] mb-1">MINDSET / EMOTION</label>
+            <select id="entry-emotion" class="cyber-input w-full rounded-lg px-2.5 py-2 text-xs">
               <option value="Patient">Patient / Calm</option>
-              <option value="Disciplined">Disciplined (+10)</option>
-              <option value="Hesitant">Hesitant (Early Exit)</option>
+              <option value="Disciplined">Disciplined Pass</option>
+              <option value="Cut Early">Cut Early (Fear)</option>
               <option value="Impulsive">Impulsive / Blind</option>
-              <option value="Revenge">Revenge / FOMO</option>
+              <option value="Revenge">Revenge Trade</option>
             </select>
           </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2" id="pnl-fields-row">
           <div>
-            <div class="flex justify-between font-mono-tech text-[10px] text-slate-400 mb-1">
-              <span>EXECUTION GRADE</span>
-              <span id="gradeDisplay" class="text-[#00d2ff] font-bold">8 / 10</span>
-            </div>
-            <input type="range" id="entryGrade" min="1" max="10" value="8" oninput="document.getElementById('gradeDisplay').textContent = this.value + ' / 10'" class="w-full" />
+            <label class="block font-mono-tech text-[10px] text-[#8ea9c9] mb-1">REALIZED P&amp;L ($)</label>
+            <input type="number" step="0.01" id="entry-pnl" value="0" required class="cyber-input w-full rounded-lg px-2.5 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block font-mono-tech text-[10px] text-[#8ea9c9] mb-1">POTENTIAL MAX ($)</label>
+            <input type="number" step="0.01" id="entry-potential" value="0" class="cyber-input w-full rounded-lg px-2.5 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block font-mono-tech text-[10px] text-[#8ea9c9] mb-1">GRADE (1-10)</label>
+            <input type="number" min="1" max="10" id="entry-grade" value="8" class="cyber-input w-full rounded-lg px-2.5 py-2 text-xs" />
           </div>
         </div>
 
         <div>
-          <label class="block font-mono-tech text-[10px] text-slate-400 mb-1">LESSON LEARNED &amp; EXECUTION NOTES</label>
-          <textarea id="entryNotes" rows="3" placeholder="What did the candles show? Did you wait for POI -> 5M CHoCH -> 3M BB -> 5M BOS?" class="cyber-input w-full p-2.5 text-xs"></textarea>
+          <label class="block font-mono-tech text-[10px] text-[#8ea9c9] mb-1.5">CONFLUENCES HIT</label>
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 font-mono-tech text-[11px]">
+            <label class="flex items-center gap-1.5 bg-[#030812] p-2 rounded border border-white/10 cursor-pointer">
+              <input type="checkbox" id="conf-poi" class="accent-[#00d2ff]" /> POI
+            </label>
+            <label class="flex items-center gap-1.5 bg-[#030812] p-2 rounded border border-white/10 cursor-pointer">
+              <input type="checkbox" id="conf-sweep" class="accent-[#00d2ff]" /> Sweep
+            </label>
+            <label class="flex items-center gap-1.5 bg-[#030812] p-2 rounded border border-white/10 cursor-pointer">
+              <input type="checkbox" id="conf-choch" class="accent-[#00d2ff]" /> CHoCH
+            </label>
+            <label class="flex items-center gap-1.5 bg-[#030812] p-2 rounded border border-white/10 cursor-pointer">
+              <input type="checkbox" id="conf-bb" class="accent-[#00d2ff]" /> BB
+            </label>
+            <label class="flex items-center gap-1.5 bg-[#030812] p-2 rounded border border-white/10 cursor-pointer">
+              <input type="checkbox" id="conf-bos" class="accent-[#00d2ff]" /> BOS
+            </label>
+          </div>
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl glow-btn-primary font-mono-tech text-xs sm:text-sm uppercase tracking-wider">
-          SAVE ENTRY TO TERMINAL
+        <div>
+          <label class="block font-mono-tech text-[10px] text-[#8ea9c9] mb-1">LESSONS LEARNED / EXECUTION NOTES</label>
+          <textarea id="entry-notes" rows="3" placeholder="What did the candles show? Did you wait for POI + Sweep + CHoCH/BB + BOS?" class="cyber-input w-full rounded-lg p-2.5 text-xs"></textarea>
+        </div>
+
+        <button type="submit" class="btn-electric w-full font-mono-tech text-xs py-3 rounded-lg uppercase tracking-wider">
+          SAVE TO TERMINAL
         </button>
       </form>
-
-      <!-- Filter Bar -->
-      <div class="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-        <button onclick="setJournalFilter('ALL')" data-filter="ALL" class="filter-chip px-3 py-1.5 rounded-lg font-mono-tech text-xs font-bold bg-[#00d2ff]/20 border border-[#00d2ff] text-[#f4f8ff] whitespace-nowrap">
-          ALL LOGS
-        </button>
-        <button onclick="setJournalFilter('ON_PLAN')" data-filter="ON_PLAN" class="filter-chip px-3 py-1.5 rounded-lg font-mono-tech text-xs bg-[#08101c] border border-slate-800 text-slate-400 whitespace-nowrap">
-          ON-PLAN (A+)
-        </button>
-        <button onclick="setJournalFilter('OFF_PLAN')" data-filter="OFF_PLAN" class="filter-chip px-3 py-1.5 rounded-lg font-mono-tech text-xs bg-[#08101c] border border-slate-800 text-slate-400 whitespace-nowrap">
-          OFF-PLAN
-        </button>
-        <button onclick="setJournalFilter('NO_TRADE')" data-filter="NO_TRADE" class="filter-chip px-3 py-1.5 rounded-lg font-mono-tech text-xs bg-[#08101c] border border-slate-800 text-slate-400 whitespace-nowrap">
-          NO-TRADE / DISCIPLINE
-        </button>
-      </div>
-
-      <!-- Journal Entries Feed -->
-      <div id="journalFeed" class="space-y-3"></div>
-    </section>
-
-    <!-- =====================================================================
-         TAB 4: BACKUP (GitHub Pages & Cross-Device JSON Sync)
-    ====================================================================== -->
-    <section id="tab-backup" class="tab-section hidden space-y-4">
-      <div class="cyber-card p-4 space-y-3">
-        <div class="flex items-center gap-2 text-[#00d2ff] font-mono-tech text-xs sm:text-sm font-bold">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
-          <span>CROSS-DEVICE SYNC &amp; LOCAL VAULT</span>
-        </div>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Your trades are stored privately in this browser's <code class="text-[#00d2ff] font-mono-tech">localStorage</code>—never exposed on your public GitHub repository. Export a JSON snapshot anytime to move your logs between phone and tablet.
-        </p>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-          <button onclick="exportJsonFile()" class="py-3 px-4 rounded-xl glow-btn-primary font-mono-tech text-xs uppercase tracking-wider flex items-center justify-center gap-2">
-            <span>DOWNLOAD JSON BACKUP</span>
-          </button>
-          <label class="py-3 px-4 rounded-xl border border-[#00d2ff] bg-[#00d2ff]/10 text-[#f4f8ff] font-mono-tech text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer hover:bg-[#00d2ff]/20">
-            <span>IMPORT JSON FILE</span>
-            <input type="file" id="importFileInput" accept=".json" onchange="importJsonFile(event)" class="hidden" />
-          </label>
-        </div>
-      </div>
-
-      <!-- Raw JSON Clipboard Sync -->
-      <div class="cyber-card p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="font-mono-tech text-xs font-bold text-[#00d2ff]">RAW JSON CLIPBOARD TRANSFER</span>
-          <button onclick="copyRawJson()" class="font-mono-tech text-xs px-3 py-1 rounded-lg bg-[#0077ff]/30 border border-[#00d2ff]/50 text-[#f4f8ff] hover:bg-[#00d2ff]/30">
-            COPY JSON
-          </button>
-        </div>
-        <textarea id="rawJsonBox" rows="6" class="cyber-input w-full p-2.5 font-mono-tech text-[11px] text-slate-300" placeholder="Paste JSON backup here to restore..."></textarea>
-        <button onclick="restoreFromRawJson()" class="w-full py-2.5 rounded-xl border border-[#00d2ff]/60 text-[#00d2ff] font-mono-tech text-xs font-bold hover:bg-[#00d2ff]/15">
-          RESTORE FROM PASTED JSON
-        </button>
-      </div>
-
-      <!-- Data Management Actions -->
-      <div class="cyber-card p-4 space-y-3 border-slate-800">
-        <div class="font-mono-tech text-xs font-bold text-slate-300">DATABASE MAINTENANCE</div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button onclick="confirmResetDemo()" class="py-2.5 px-3 rounded-xl border border-[#0077ff]/50 bg-[#08101c] text-[#00d2ff] font-mono-tech text-xs font-semibold hover:bg-[#0077ff]/20">
-            RESTORE DEMO LOGS
-          </button>
-          <button onclick="confirmClearAll()" class="py-2.5 px-3 rounded-xl border border-red-500/50 bg-red-950/20 text-red-400 font-mono-tech text-xs font-semibold hover:bg-red-950/40">
-            WIPE ALL DATA
-          </button>
-        </div>
-      </div>
-    </section>
+    </div>
   </div>
 
-  <!-- Bottom Mobile-First Navigation Bar -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#03060a]/95 backdrop-blur-md border-t border-[#00d2ff]/30">
-    <div class="max-w-3xl mx-auto grid grid-cols-4">
-      <button onclick="switchTab('gatekeeper')" data-tab="gatekeeper" class="nav-btn active py-2.5 flex flex-col items-center justify-center gap-1 text-slate-400 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-        <span class="font-mono-tech text-[10px] font-bold tracking-wider">GATEKEEPER</span>
-      </button>
-      <button onclick="switchTab('terminal')" data-tab="terminal" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-1 text-slate-400 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
-        <span class="font-mono-tech text-[10px] font-bold tracking-wider">TERMINAL</span>
-      </button>
-      <button onclick="switchTab('journal')" data-tab="journal" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-1 text-slate-400 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-        <span class="font-mono-tech text-[10px] font-bold tracking-wider">JOURNAL</span>
-      </button>
-      <button onclick="switchTab('backup')" data-tab="backup" class="nav-btn py-2.5 flex flex-col items-center justify-center gap-1 text-slate-400 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/></svg>
-        <span class="font-mono-tech text-[10px] font-bold tracking-wider">BACKUP</span>
-      </button>
-    </div>
-  </nav>
-
   <script>
-    /* =========================================================================
-       1. ELECTRIC BLUE MATRIX DIGITAL RAIN BACKGROUND
-    ========================================================================= */
-    const matrixCanvas = document.getElementById('matrixCanvas');
+    // ==================== MATRIX ELECTRIC BLUE RAIN ====================
+    const matrixCanvas = document.getElementById('matrix-canvas');
     const mCtx = matrixCanvas.getContext('2d');
-    let mCols = 0;
-    let mDrops = [];
-    const mChars = '01アイウエオカキクケコサシスセソタチツテトSMC5M3MBOSCHOCHPOI$+-=<>';
+    let drops = [];
+    const chars = '01アイウエオカキクケコサシスセソタチツテトSMCPOIBOSCHoCHBB$%';
 
     function resizeMatrix() {
       matrixCanvas.width = window.innerWidth;
       matrixCanvas.height = window.innerHeight;
-      const fontSize = 14;
-      mCols = Math.floor(matrixCanvas.width / fontSize);
-      mDrops = Array(mCols).fill(1).map(() => Math.floor(Math.random() * -40));
+      const columns = Math.floor(matrixCanvas.width / 18);
+      drops = Array(columns).fill(1);
     }
+    window.addEventListener('resize', resizeMatrix);
+    resizeMatrix();
 
     function drawMatrix() {
       mCtx.fillStyle = 'rgba(3, 6, 10, 0.08)';
       mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
       mCtx.font = '14px "JetBrains Mono", monospace';
 
-      for (let i = 0; i < mDrops.length; i++) {
-        const text = mChars.charAt(Math.floor(Math.random() * mChars.length));
-        // Alternate between electric cyan, electric blue, and crisp white sparks
-        const rand = Math.random();
-        if (rand > 0.96) {
-          mCtx.fillStyle = '#f4f8ff';
-        } else if (rand > 0.45) {
-          mCtx.fillStyle = '#00d2ff';
-        } else {
-          mCtx.fillStyle = '#0077ff';
-        }
-        mCtx.fillText(text, i * 14, mDrops[i] * 14);
+      for (let i = 0; i < drops.length; i++) {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        const isBright = Math.random() > 0.92;
+        mCtx.fillStyle = isBright ? '#f8fbff' : (Math.random() > 0.4 ? '#00d2ff' : '#0066cc');
+        mCtx.fillText(text, i * 18, drops[i] * 18);
 
-        if (mDrops[i] * 14 > matrixCanvas.height && Math.random() > 0.975) {
-          mDrops[i] = 0;
+        if (drops[i] * 18 > matrixCanvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
         }
-        mDrops[i]++;
+        drops[i]++;
       }
     }
+    setInterval(drawMatrix, 55);
 
-    /* =========================================================================
-       2. STATE MANAGEMENT & PRE-LOADED USER JOURNAL DATA
-    ========================================================================= */
-    const STORAGE_KEY = 'smc_matrix_journal_v1';
+    // ==================== LIVE CLOCK & SESSION DETECTOR (PHT / UTC+8) ====================
+    function updateClockAndSession() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-US', { hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById('live-clock').textContent = timeStr;
+
+      const utcHour = now.getUTCHours();
+      const phtHour = (utcHour + 8) % 24;
+      const badge = document.getElementById('session-badge');
+
+      if (phtHour >= 7 && phtHour < 15) {
+        badge.textContent = 'ASIAN SESSION // ACTIVE';
+        badge.className = 'font-mono-tech text-[10px] px-2 py-0.5 rounded border border-[#00d2ff]/50 bg-[#00d2ff]/15 text-[#00f0ff] inline-block mt-0.5';
+      } else if (phtHour >= 15 && phtHour < 21) {
+        badge.textContent = 'LONDON SESSION // ACTIVE';
+        badge.className = 'font-mono-tech text-[10px] px-2 py-0.5 rounded border border-[#00d2ff]/50 bg-[#00d2ff]/15 text-[#00f0ff] inline-block mt-0.5';
+      } else if (phtHour >= 21 || phtHour < 1) {
+        badge.textContent = 'LDN-NY OVERLAP // HIGH VOL';
+        badge.className = 'font-mono-tech text-[10px] px-2 py-0.5 rounded border border-[#ffb800]/50 bg-[#ffb800]/15 text-[#ffb800] inline-block mt-0.5';
+      } else {
+        badge.textContent = 'LATE NY // LOW LIQUIDITY';
+        badge.className = 'font-mono-tech text-[10px] px-2 py-0.5 rounded border border-white/20 bg-white/5 text-[#8ea9c9] inline-block mt-0.5';
+      }
+    }
+    setInterval(updateClockAndSession, 1000);
+    updateClockAndSession();
+
+    // ==================== STATE & INITIAL LOGS ====================
+    const STORAGE_KEY = 'smc_matrix_terminal_v2';
 
     const DEFAULT_LOGS = [
       {
-        id: 'log-1',
+        id: 'seed-1',
         date: '2026-11-27',
-        pair: 'XAUUSD',
+        type: 'TRADE',
+        pair: 'BTCUSD',
+        dir: 'SHORT',
         session: 'London',
-        direction: 'Short',
-        alignment: 'Counter-Trend',
-        onPlan: false,
-        confluences: [],
-        pnl: -10.00,
-        potential: 0.00,
-        status: 'Closed',
+        bias: 'Counter-Trend',
         emotion: 'Impulsive',
+        pnl: -10.00,
+        potential: 0,
         grade: 2,
+        confluences: { poi: false, sweep: false, choch: false, bb: false, bos: false },
         notes: 'Entered blindly without confirmation. Pure gamble.'
       },
       {
-        id: 'log-2',
+        id: 'seed-2',
         date: '2026-11-27',
-        pair: 'XAUUSD',
+        type: 'TRADE',
+        pair: 'BTCUSD',
+        dir: 'SHORT',
         session: 'London',
-        direction: 'Short',
-        alignment: 'Counter-Trend',
-        onPlan: false,
-        confluences: [],
-        pnl: -5.00,
-        potential: 0.00,
-        status: 'Closed',
+        bias: 'Counter-Trend',
         emotion: 'Revenge',
+        pnl: -5.00,
+        potential: 0,
         grade: 1,
+        confluences: { poi: false, sweep: false, choch: false, bb: false, bos: false },
         notes: 'Revenge trade hoping market would reverse instead of following price.'
       },
       {
-        id: 'log-3',
+        id: 'seed-3',
         date: '2026-11-27',
+        type: 'NO_TRADE',
         pair: 'XAUUSD',
+        dir: 'NONE',
         session: 'London',
-        direction: 'No Trade',
-        alignment: 'HTF Aligned',
-        onPlan: true,
-        confluences: ['POI', '5M CHoCH', '3M BB', '5M BOS'],
-        pnl: 0.00,
-        potential: 20.00,
-        status: 'Closed',
+        bias: 'HTF Aligned',
         emotion: 'Disciplined',
+        pnl: 0,
+        potential: 20.00,
         grade: 10,
+        confluences: { poi: true, sweep: true, choch: true, bb: true, bos: true },
         notes: 'Followed confirmations, price missed zone. Did not chase. +10 Discipline.'
       },
       {
-        id: 'log-4',
+        id: 'seed-4',
         date: '2026-11-30',
-        pair: 'XAUUSD',
+        type: 'TRADE',
+        pair: 'BTCUSD',
+        dir: 'SHORT',
         session: 'Asian',
-        direction: 'Short',
-        alignment: 'HTF Aligned',
-        onPlan: true,
-        confluences: ['POI', '5M CHoCH', '3M BB', '5M BOS'],
+        bias: 'HTF Aligned',
+        emotion: 'Patient',
         pnl: 22.00,
         potential: 70.00,
-        status: 'Closed',
-        emotion: 'Patient',
         grade: 8,
-        notes: 'Waited for POI, 5M CHoCH, 3M BB, 5M BOS. Bagged $22, exited early before $70 target.'
+        confluences: { poi: true, sweep: true, choch: true, bb: true, bos: true },
+        notes: 'Waited for POI, Sweep, 5M CHoCH, 3M BB, 5M BOS. Bagged $22, exited early before $70 target.'
       },
       {
-        id: 'log-5',
+        id: 'seed-5',
         date: '2026-12-01',
-        pair: 'XAUUSD',
+        type: 'NO_TRADE',
+        pair: 'BTCUSD',
+        dir: 'NONE',
         session: 'Asian',
-        direction: 'No Trade',
-        alignment: 'HTF Aligned',
-        onPlan: true,
-        confluences: ['POI'],
-        pnl: 0.00,
-        potential: 0.00,
-        status: 'Closed',
+        bias: 'HTF Aligned',
         emotion: 'Disciplined',
+        pnl: 0,
+        potential: 0,
         grade: 9,
+        confluences: { poi: true, sweep: false, choch: false, bb: false, bos: false },
         notes: '15M zone got too deep already. Let candle hit target TP without chasing.'
       },
       {
-        id: 'log-6',
+        id: 'seed-6',
         date: '2026-12-02',
-        pair: 'XAUUSD',
-        session: 'London',
-        direction: 'Long',
-        alignment: 'Counter-Trend',
-        onPlan: true,
-        confluences: ['POI', '5M CHoCH', '3M BB', '5M BOS'],
-        pnl: 0.00,
-        potential: 0.00,
-        status: 'Open',
+        type: 'TRADE',
+        pair: 'BTCUSD',
+        dir: 'LONG',
+        session: 'Asian',
+        bias: 'Counter-Trend',
         emotion: 'Patient',
+        pnl: 1.34,
+        potential: 24.00,
         grade: 9,
-        notes: '1H OB + 3M CHoCH + BOS + 3M BB broken. Counter-trend 1H bullish vs major HTF bearish. Still open.'
+        confluences: { poi: true, sweep: true, choch: true, bb: true, bos: true },
+        notes: '1H OB + 3M CHoCH + BOS + 3M BB broken. Counter-trend 1H bullish vs major HTF bearish. Cut due to aggressive pullback.'
+      },
+      {
+        id: 'seed-7',
+        date: '2026-12-02',
+        type: 'TRADE',
+        pair: 'BTCUSD',
+        dir: 'SHORT',
+        session: 'NY Overlap',
+        bias: 'HTF Aligned',
+        emotion: 'Patient',
+        pnl: 6.26,
+        potential: 6.26,
+        grade: 10,
+        confluences: { poi: true, sweep: true, choch: true, bb: true, bos: true },
+        notes: 'Waited for all my confluence to show the direction of the chart. Did not force the trade.'
+      },
+      {
+        id: 'seed-8',
+        date: '2026-12-03',
+        type: 'TRADE',
+        pair: 'BTCUSD',
+        dir: 'LONG',
+        session: 'NY Overlap',
+        bias: 'Counter-Trend',
+        emotion: 'Patient',
+        pnl: 3.00,
+        potential: 13.00,
+        grade: 8,
+        confluences: { poi: true, sweep: true, choch: true, bb: true, bos: true },
+        notes: 'Risk: $17.80 (0.02 lot). All confluence tapped, closed prematurely at $3 due to NY volatility. Never consider LTF POI.'
+      },
+      {
+        id: 'seed-9',
+        date: '2026-12-04',
+        type: 'TRADE',
+        pair: 'BTCUSD',
+        dir: 'LONG',
+        session: 'Asian',
+        bias: 'Counter-Trend',
+        emotion: 'Impulsive',
+        pnl: -12.00,
+        potential: 18.00,
+        grade: 4,
+        confluences: { poi: false, sweep: false, choch: true, bb: true, bos: true },
+        notes: 'Wrong POI marked (marked H4 NY low on wrong timeframe). Force closed at -$12 instead of hitting -$21 max SL.'
       }
     ];
-
-    let tradeLogs = [];
-    let currentFilter = 'ALL';
-    let gateSession = 'Asian';
-    let gateAlignment = 'HTF Aligned';
-    let equityPoints = [];
 
     function loadLogs() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw === null) {
-          tradeLogs = JSON.parse(JSON.stringify(DEFAULT_LOGS));
-          saveLogsToStorage();
-        } else {
-          tradeLogs = JSON.parse(raw);
+        if (!raw) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_LOGS));
+          return [...DEFAULT_LOGS];
         }
+        return JSON.parse(raw);
       } catch (e) {
-        tradeLogs = JSON.parse(JSON.stringify(DEFAULT_LOGS));
+        return [...DEFAULT_LOGS];
       }
     }
 
-    function saveLogsToStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(tradeLogs));
-        document.getElementById('rawJsonBox').value = JSON.stringify(tradeLogs, null, 2);
-      } catch (e) {
-        showToast('Storage warning: Unable to write localStorage');
-      }
+    function saveLogs(logs) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+      renderAll();
     }
 
-    /* =========================================================================
-       3. UI HELPERS (Toast, Modal, Tabs, Clock)
-    ========================================================================= */
-    let toastTimer = null;
-    function showToast(msg) {
-      const container = document.getElementById('toastContainer');
-      document.getElementById('toastMessage').textContent = msg;
-      container.classList.remove('opacity-0', '-translate-y-4');
-      container.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        container.classList.remove('opacity-100', 'translate-y-0');
-        container.classList.add('opacity-0', '-translate-y-4');
-      }, 2800);
-    }
+    let logs = loadLogs();
+    let currentFilter = 'ALL';
 
-    function openConfirmModal(title, text, onConfirm) {
-      const modal = document.getElementById('confirmModal');
-      document.getElementById('confirmTitle').textContent = title;
-      document.getElementById('confirmText').textContent = text;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+    // ==================== NAVIGATION TABS ====================
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
 
-      const close = () => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      };
-
-      document.getElementById('confirmCancelBtn').onclick = close;
-      document.getElementById('confirmProceedBtn').onclick = () => {
-        close();
-        onConfirm();
-      };
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
-      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabName);
-      });
-
-      if (tabName === 'terminal') {
-        updateDashboard();
-      } else if (tabName === 'journal') {
-        renderJournal();
-      } else if (tabName === 'backup') {
-        document.getElementById('rawJsonBox').value = JSON.stringify(tradeLogs, null, 2);
-      }
-    }
-
-    function updateClock() {
-      const now = new Date();
-      document.getElementById('liveClock').textContent = now.toLocaleTimeString([], {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit'
-      });
-
-      // Detect session using UTC hours
-      const utcHour = now.getUTCHours();
-      const badge = document.getElementById('activeSessionBadge');
-      if (utcHour >= 0 && utcHour < 8) {
-        badge.textContent = 'ASIAN SESSION // ACTIVE';
-        badge.className = 'font-mono-tech text-[10px] px-2 py-0.5 rounded bg-[#00d2ff]/20 border border-[#00d2ff]/60 text-[#00d2ff] inline-block mt-1';
-      } else if (utcHour >= 8 && utcHour < 13) {
-        badge.textContent = 'LONDON SESSION // ACTIVE';
-        badge.className = 'font-mono-tech text-[10px] px-2 py-0.5 rounded bg-[#0077ff]/25 border border-[#00d2ff]/60 text-[#f4f8ff] inline-block mt-1';
-      } else if (utcHour >= 13 && utcHour < 22) {
-        badge.textContent = 'NY SESSION // CAUTION';
-        badge.className = 'font-mono-tech text-[10px] px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/50 text-amber-300 inline-block mt-1';
-      } else {
-        badge.textContent = 'ROLLOVER // LOW LIQ';
-        badge.className = 'font-mono-tech text-[10px] px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400 inline-block mt-1';
-      }
-    }
-
-    /* =========================================================================
-       4. GATEKEEPER & RISK CALCULATOR LOGIC
-    ========================================================================= */
-    function selectGateSession(session) {
-      gateSession = session;
-      document.querySelectorAll('.gate-session-btn').forEach(btn => {
-        const isSelected = btn.dataset.gateSession === session;
-        btn.className = isSelected
-          ? 'gate-session-btn py-2.5 px-2 rounded-xl border border-[#00d2ff] bg-[#00d2ff]/15 text-[#f4f8ff] font-mono-tech text-xs font-bold text-center transition'
-          : 'gate-session-btn py-2.5 px-2 rounded-xl border border-slate-800 bg-[#040912] text-slate-400 font-mono-tech text-xs font-bold text-center transition';
-      });
-      const warn = document.getElementById('nyWarningNote');
-      if (session === 'NY Overlap') {
-        warn.classList.remove('hidden');
-      } else {
-        warn.classList.add('hidden');
-      }
-    }
-
-    function selectGateAlignment(align) {
-      gateAlignment = align;
-      document.querySelectorAll('.gate-align-btn').forEach(btn => {
-        const isSelected = btn.dataset.gateAlign === align;
-        btn.className = isSelected
-          ? 'gate-align-btn py-2.5 px-3 rounded-xl border border-[#00d2ff] bg-[#00d2ff]/15 text-[#f4f8ff] font-mono-tech text-xs font-bold text-center transition'
-          : 'gate-align-btn py-2.5 px-3 rounded-xl border border-slate-800 bg-[#040912] text-slate-400 font-mono-tech text-xs font-bold text-center transition';
-      });
-    }
-
-    function updateGatekeeper() {
-      const checks = document.querySelectorAll('.gate-check');
-      let checked = 0;
-      checks.forEach(c => {
-        const parent = c.closest('.confluence-item');
-        if (c.checked) {
-          checked++;
-          parent.classList.add('border-[#00d2ff]/70', 'bg-[#00d2ff]/10');
-          parent.classList.remove('border-slate-800', 'bg-[#040912]');
-        } else {
-          parent.classList.remove('border-[#00d2ff]/70', 'bg-[#00d2ff]/10');
-          parent.classList.add('border-slate-800', 'bg-[#040912]');
-        }
-      });
-
-      document.getElementById('checkedCount').textContent = checked;
-      const banner = document.getElementById('readinessBanner');
-      const icon = document.getElementById('readinessIcon');
-      const status = document.getElementById('readinessStatus');
-      const sub = document.getElementById('readinessSub');
-
-      if (checked === checks.length) {
-        banner.className = 'cyber-card cyber-card-active p-4 bg-[#0077ff]/15 transition-all duration-300';
-        icon.className = 'w-10 h-10 rounded-xl bg-[#00d2ff] text-[#03060a] flex items-center justify-center font-mono-tech font-extrabold text-lg shadow-[0_0_15px_#00d2ff]';
-        icon.textContent = 'A+';
-        status.className = 'font-mono-tech text-xs sm:text-sm font-extrabold tracking-wide glow-text-cyan';
-        status.textContent = 'A+ SETUP // CLEAR TO EXECUTE';
-        sub.textContent = 'All 5 SMC confluences aligned. Execute with fixed risk.';
-      } else {
-        banner.className = 'cyber-card p-4 border-amber-500/60 bg-amber-950/20 transition-all duration-300';
-        icon.className = 'w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300 font-mono-tech font-bold text-lg';
-        icon.textContent = '!';
-        status.className = 'font-mono-tech text-xs sm:text-sm font-extrabold tracking-wide text-amber-300';
-        status.textContent = 'LOCKED // WAIT FOR CONFLUENCES';
-        sub.innerHTML = `<span id="checkedCount">${checked}</span>/5 SMC criteria verified. Zero blind entries.`;
-      }
-    }
-
-    function resetGatekeeper() {
-      document.querySelectorAll('.gate-check').forEach(c => (c.checked = false));
-      updateGatekeeper();
-      showToast('Gatekeeper checklist reset');
-    }
-
-    function calculateRisk() {
-      const pair = document.getElementById('calcPair').value;
-      const balance = parseFloat(document.getElementById('calcBalance').value) || 0;
-      const riskPct = parseFloat(document.getElementById('calcRiskPct').value) || 0;
-      const sl = parseFloat(document.getElementById('calcSL').value) || 1;
-
-      const riskDollar = balance * (riskPct / 100);
-      // Approximate pip/point value per 1.00 standard lot
-      let valuePerLotPerUnit = 10; // Standard FX (AUDCAD / AUDCHF ~ $7-$11)
-      if (pair === 'XAUUSD') valuePerLotPerUnit = 10; // 10 pips ($1.00 move) = $100 -> $10 per pip
-      if (pair === 'BTCUSD') valuePerLotPerUnit = 1;  // $1 move on 1 BTC = $1
-
-      let rawLot = riskDollar / (sl * valuePerLotPerUnit);
-      const suggestedLot = Math.max(0.01, Math.round(rawLot * 100) / 100);
-      const targetDollar = riskDollar * 3;
-
-      document.getElementById('calcRiskDollar').textContent = `$${riskDollar.toFixed(2)}`;
-      document.getElementById('calcLotSize').textContent = suggestedLot.toFixed(2);
-      document.getElementById('calcTargetDollar').textContent = `+$${targetDollar.toFixed(2)}`;
-    }
-
-    function sendSetupToJournal() {
-      const checkedConfs = [];
-      document.querySelectorAll('.gate-check:checked').forEach(c => {
-        if (c.dataset.conf !== 'Zero FOMO') checkedConfs.push(c.dataset.conf);
-      });
-      const isAPlus = document.querySelectorAll('.gate-check:checked').length === 5;
-      const pair = document.getElementById('calcPair').value;
-      const lot = document.getElementById('calcLotSize').textContent;
-      const risk = document.getElementById('calcRiskDollar').textContent;
-
-      switchTab('journal');
-      const form = document.getElementById('journalForm');
-      form.classList.remove('hidden');
-      document.getElementById('editEntryId').value = '';
-      document.getElementById('formHeaderTitle').textContent = 'NEW EXECUTION LOG (FROM GATEKEEPER)';
-      document.getElementById('entryDate').value = new Date().toISOString().split('T')[0];
-      document.getElementById('entryPair').value = pair;
-      document.getElementById('entrySession').value = gateSession;
-      document.getElementById('entryAlignment').value = gateAlignment;
-      document.getElementById('entryOnPlan').value = isAPlus ? 'true' : 'false';
-      document.getElementById('entryStatus').value = 'Open';
-      document.getElementById('entryPnl').value = '0';
-      document.getElementById('entryPotential').value = document.getElementById('calcTargetDollar').textContent.replace('+$', '');
-      document.getElementById('entryNotes').value = `Risk: ${risk} (${lot} lot) | Session: ${gateSession} | ${gateAlignment}.`;
-
-      document.querySelectorAll('.entry-conf').forEach(cb => {
-        cb.checked = checkedConfs.includes(cb.value);
-      });
-
-      showToast('Setup transferred to Journal form');
-    }
-
-    /* =========================================================================
-       5. ANALYTICS DASHBOARD & EQUITY CURVE CHART
-    ========================================================================= */
-    function updateDashboard() {
-      const executed = tradeLogs.filter(t => t.direction !== 'No Trade');
-      const closedExecuted = executed.filter(t => t.status !== 'Open');
-
-      let netPnl = 0;
-      let grossWin = 0;
-      let grossLoss = 0;
-      let wins = 0;
-      let losses = 0;
-      let openCount = executed.filter(t => t.status === 'Open').length;
-
-      closedExecuted.forEach(t => {
-        const val = parseFloat(t.pnl) || 0;
-        netPnl += val;
-        if (val > 0) {
-          wins++;
-          grossWin += val;
-        } else if (val < 0) {
-          losses++;
-          grossLoss += Math.abs(val);
-        }
-      });
-
-      const winRate = closedExecuted.length > 0 ? (wins / closedExecuted.length) * 100 : 0;
-      const profitFactor = grossLoss > 0 ? (grossWin / grossLoss).toFixed(2) : grossWin > 0 ? 'MAX' : '0.00';
-      const onPlanCount = tradeLogs.filter(t => t.onPlan).length;
-      const complianceRate = tradeLogs.length > 0 ? (onPlanCount / tradeLogs.length) * 100 : 0;
-
-      // Update Top KPI Cards
-      const netEl = document.getElementById('kpiNetPnl');
-      netEl.textContent = `${netPnl >= 0 ? '+' : '-'}$${Math.abs(netPnl).toFixed(2)}`;
-      netEl.className = `font-mono-tech text-lg sm:text-xl font-extrabold mt-1 ${netPnl >= 0 ? 'glow-text-cyan' : 'text-red-400'}`;
-      document.getElementById('kpiTradeCount').textContent = `${executed.length} Executed (${openCount} Open)`;
-
-      document.getElementById('kpiWinRate').textContent = `${winRate.toFixed(1)}%`;
-      document.getElementById('kpiWinLossRatio').textContent = `${wins}W / ${losses}L / ${openCount} Open`;
-      document.getElementById('kpiProfitFactor').textContent = profitFactor;
-      document.getElementById('kpiCompliance').textContent = `${complianceRate.toFixed(1)}%`;
-      document.getElementById('kpiComplianceSub').textContent = `${onPlanCount}/${tradeLogs.length} Logs On-Plan`;
-
-      // Early Exit & Potential Efficiency Tracker
-      let realizedWins = 0;
-      let totalPotential = 0;
-      tradeLogs.forEach(t => {
-        const p = parseFloat(t.pnl) || 0;
-        const pot = parseFloat(t.potential) || 0;
-        if (p > 0) realizedWins += p;
-        if (pot > 0) totalPotential += pot;
-      });
-      const uncaptured = Math.max(0, totalPotential - realizedWins);
-      const capturePct = totalPotential > 0 ? Math.min(100, (realizedWins / totalPotential) * 100) : 100;
-
-      document.getElementById('eeRealized').textContent = `$${realizedWins.toFixed(2)}`;
-      document.getElementById('eePotential').textContent = `$${totalPotential.toFixed(2)}`;
-      document.getElementById('eeLeftOnTable').textContent = `$${uncaptured.toFixed(2)}`;
-      document.getElementById('eeCapturePct').textContent = `${capturePct.toFixed(1)}%`;
-      document.getElementById('eeCaptureBar').style.width = `${capturePct}%`;
-
-      // Session & Alignment Breakdowns
-      renderBreakdowns(closedExecuted);
-
-      // Draw Equity Curve
-      drawEquityChart(closedExecuted);
-    }
-
-    function renderBreakdowns(closedExecuted) {
-      const sessions = ['Asian', 'London', 'NY Overlap'];
-      const sessionHtml = sessions.map(s => {
-        const subset = closedExecuted.filter(t => t.session === s);
-        const pnl = subset.reduce((acc, t) => acc + (parseFloat(t.pnl) || 0), 0);
-        const w = subset.filter(t => parseFloat(t.pnl) > 0).length;
-        const wr = subset.length ? Math.round((w / subset.length) * 100) : 0;
-        return `
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#040912] border border-slate-800/90">
-            <div>
-              <span class="text-[#f4f8ff] font-bold">${s}</span>
-              <span class="text-[10px] text-slate-400 block">${subset.length} trades &bull; ${wr}% WR</span>
-            </div>
-            <span class="font-bold ${pnl >= 0 ? 'text-[#00d2ff]' : 'text-red-400'}">
-              ${pnl >= 0 ? '+' : '-'}$${Math.abs(pnl).toFixed(2)}
-            </span>
-          </div>
-        `;
-      }).join('');
-      document.getElementById('sessionBreakdownList').innerHTML = sessionHtml;
-
-      const splits = [
-        { label: 'HTF + LTF Aligned', filter: t => t.alignment === 'HTF Aligned' },
-        { label: 'Counter-Trend', filter: t => t.alignment === 'Counter-Trend' },
-        { label: 'On-Plan (A+ Rules)', filter: t => t.onPlan === true },
-        { label: 'Off-Plan / Gamble', filter: t => t.onPlan === false }
-      ];
-
-      const alignHtml = splits.map(sp => {
-        const subset = closedExecuted.filter(sp.filter);
-        const pnl = subset.reduce((acc, t) => acc + (parseFloat(t.pnl) || 0), 0);
-        const w = subset.filter(t => parseFloat(t.pnl) > 0).length;
-        const wr = subset.length ? Math.round((w / subset.length) * 100) : 0;
-        return `
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-[#040912] border border-slate-800/90">
-            <div>
-              <span class="text-[#f4f8ff] font-bold">${sp.label}</span>
-              <span class="text-[10px] text-slate-400 block">${subset.length} trades &bull; ${wr}% WR</span>
-            </div>
-            <span class="font-bold ${pnl >= 0 ? 'text-[#00d2ff]' : 'text-red-400'}">
-              ${pnl >= 0 ? '+' : '-'}$${Math.abs(pnl).toFixed(2)}
-            </span>
-          </div>
-        `;
-      }).join('');
-      document.getElementById('alignmentBreakdownList').innerHTML = alignHtml;
-    }
-
-    function drawEquityChart(closedExecuted) {
-      const canvas = document.getElementById('equityCanvas');
-      const parent = canvas.parentElement;
-      const dpr = window.devicePixelRatio || 1;
-      const width = parent.clientWidth - 16;
-      const height = parent.clientHeight - 16;
-
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
-
-      const ctx = canvas.getContext('2d');
-      ctx.scale(dpr, dpr);
-      ctx.clearRect(0, 0, width, height);
-
-      // Sort chronologically
-      const sorted = [...closedExecuted].sort((a, b) => a.date.localeCompare(b.date));
-      const series = [{ label: 'START', cum: 0, delta: 0 }];
-      let running = 0;
-      sorted.forEach((t, idx) => {
-        const d = parseFloat(t.pnl) || 0;
-        running += d;
-        series.push({
-          label: `${t.date.slice(5)} (${t.pair})`,
-          cum: running,
-          delta: d
+        ['gatekeeper', 'terminal', 'journal', 'backup'].forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== target);
         });
-      });
 
-      document.getElementById('chartHoverReadout').textContent = `NET: ${running >= 0 ? '+' : '-'}$${Math.abs(running).toFixed(2)}`;
-
-      const padLeft = 42;
-      const padRight = 18;
-      const padTop = 20;
-      const padBottom = 26;
-      const plotW = width - padLeft - padRight;
-      const plotH = height - padTop - padBottom;
-
-      const values = series.map(s => s.cum);
-      let minVal = Math.min(0, ...values);
-      let maxVal = Math.max(10, ...values);
-      if (minVal === maxVal) maxVal += 10;
-      const range = maxVal - minVal;
-
-      const getX = i => padLeft + (series.length > 1 ? (i / (series.length - 1)) * plotW : plotW / 2);
-      const getY = val => padTop + plotH - ((val - minVal) / range) * plotH;
-
-      // Grid lines & Zero baseline
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
-      ctx.lineWidth = 1;
-      for (let g = 0; g <= 4; g++) {
-        const y = padTop + (plotH / 4) * g;
-        ctx.beginPath();
-        ctx.moveTo(padLeft, y);
-        ctx.lineTo(width - padRight, y);
-        ctx.stroke();
-
-        const labelVal = maxVal - (range / 4) * g;
-        ctx.fillStyle = '#64748b';
-        ctx.font = '10px "JetBrains Mono", monospace';
-        ctx.textAlign = 'right';
-        ctx.fillText(`$${labelVal.toFixed(0)}`, padLeft - 6, y + 3);
-      }
-
-      // Zero line highlight
-      const zeroY = getY(0);
-      ctx.strokeStyle = 'rgba(0, 210, 255, 0.3)';
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(padLeft, zeroY);
-      ctx.lineTo(width - padRight, zeroY);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Gradient fill under curve
-      const grad = ctx.createLinearGradient(0, padTop, 0, height - padBottom);
-      grad.addColorStop(0, 'rgba(0, 210, 255, 0.32)');
-      grad.addColorStop(1, 'rgba(0, 119, 255, 0.0)');
-
-      ctx.beginPath();
-      ctx.moveTo(getX(0), zeroY);
-      series.forEach((pt, i) => ctx.lineTo(getX(i), getY(pt.cum)));
-      ctx.lineTo(getX(series.length - 1), zeroY);
-      ctx.closePath();
-      ctx.fillStyle = grad;
-      ctx.fill();
-
-      // Glowing Electric Blue Line
-      ctx.beginPath();
-      series.forEach((pt, i) => {
-        const x = getX(i);
-        const y = getY(pt.cum);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.strokeStyle = '#00d2ff';
-      ctx.lineWidth = 2.5;
-      ctx.shadowColor = '#00d2ff';
-      ctx.shadowBlur = 10;
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-
-      // Save interactive hit targets & draw nodes
-      equityPoints = [];
-      series.forEach((pt, i) => {
-        const x = getX(i);
-        const y = getY(pt.cum);
-        equityPoints.push({ x, y, ...pt });
-
-        ctx.beginPath();
-        ctx.arc(x, y, 4.5, 0, Math.PI * 2);
-        ctx.fillStyle = pt.delta < 0 ? '#f87171' : '#f4f8ff';
-        ctx.fill();
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = '#00d2ff';
-        ctx.stroke();
-
-        // X-axis date labels (first, middle, last)
-        if (i === 0 || i === series.length - 1 || i === Math.floor(series.length / 2)) {
-          ctx.fillStyle = '#94a3b8';
-          ctx.font = '9px "JetBrains Mono", monospace';
-          ctx.textAlign = 'center';
-          ctx.fillText(pt.label.split(' ')[0], x, height - 8);
+        if (target === 'terminal') {
+          renderAnalytics();
         }
       });
-    }
+    });
 
-    function handleEquityInspect(clientX) {
-      if (!equityPoints.length) return;
-      const canvas = document.getElementById('equityCanvas');
-      const rect = canvas.getBoundingClientRect();
-      const x = clientX - rect.left;
+    // ==================== GATEKEEPER INTERACTIVITY ====================
+    const gkState = {
+      session: 'Asian',
+      bias: 'HTF Aligned',
+      checks: { poi: false, sweep: false, choch: false, bb: false, bos: false, plan: false }
+    };
 
-      let closest = equityPoints[0];
-      let minDist = Math.abs(x - closest.x);
-      equityPoints.forEach(pt => {
-        const dist = Math.abs(x - pt.x);
-        if (dist < minDist) {
-          minDist = dist;
-          closest = pt;
-        }
+    document.querySelectorAll('#gk-session-group .pill-select').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#gk-session-group .pill-select').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        gkState.session = btn.dataset.val;
+        document.getElementById('session-warning').classList.toggle('hidden', gkState.session !== 'NY Overlap');
+        updateGatekeeperUI();
+      });
+    });
+
+    document.querySelectorAll('#gk-bias-group .pill-select').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#gk-bias-group .pill-select').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        gkState.bias = btn.dataset.val;
+        document.getElementById('bias-warning').classList.toggle('hidden', gkState.bias === 'HTF Aligned');
+        updateGatekeeperUI();
+      });
+    });
+
+    document.querySelectorAll('#checklist-items .check-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const key = card.dataset.key;
+        gkState.checks[key] = !gkState.checks[key];
+        updateGatekeeperUI();
+      });
+    });
+
+    document.getElementById('reset-gatekeeper-btn').addEventListener('click', () => {
+      Object.keys(gkState.checks).forEach(k => gkState.checks[k] = false);
+      updateGatekeeperUI();
+    });
+
+    function updateGatekeeperUI() {
+      let count = 0;
+      document.querySelectorAll('#checklist-items .check-card').forEach(card => {
+        const key = card.dataset.key;
+        const isChecked = gkState.checks[key];
+        if (isChecked) count++;
+        card.classList.toggle('checked', isChecked);
+        const box = card.querySelector('.check-box');
+        box.textContent = isChecked ? '✓' : '';
+        box.style.backgroundColor = isChecked ? '#00d2ff' : 'transparent';
       });
 
-      const sign = closest.cum >= 0 ? '+' : '-';
-      const dSign = closest.delta >= 0 ? '+' : '-';
-      document.getElementById('chartHoverReadout').textContent =
-        `${closest.label}: ${sign}$${Math.abs(closest.cum).toFixed(2)} (${dSign}$${Math.abs(closest.delta).toFixed(2)})`;
-    }
+      document.getElementById('confluence-counter').textContent = `${count}/6`;
+      document.getElementById('confluence-bar').style.width = `${(count / 6) * 100}%`;
 
-    /* =========================================================================
-       6. JOURNAL CRUD & FILTERING
-    ========================================================================= */
-    function toggleJournalForm() {
-      const form = document.getElementById('journalForm');
-      const isHidden = form.classList.contains('hidden');
-      if (isHidden) {
-        document.getElementById('editEntryId').value = '';
-        document.getElementById('formHeaderTitle').textContent = 'NEW EXECUTION LOG';
-        document.getElementById('entryDate').value = new Date().toISOString().split('T')[0];
-        document.getElementById('entryPnl').value = '0';
-        document.getElementById('entryPotential').value = '0';
-        document.getElementById('entryNotes').value = '';
-        document.getElementById('entryGrade').value = '8';
-        document.getElementById('gradeDisplay').textContent = '8 / 10';
-        document.querySelectorAll('.entry-conf').forEach(cb => (cb.checked = false));
-        form.classList.remove('hidden');
+      const statusCard = document.getElementById('gatekeeper-status-card');
+      const verdict = document.getElementById('gatekeeper-verdict');
+      const subtext = document.getElementById('gatekeeper-subtext');
+
+      if (count === 6) {
+        statusCard.classList.add('cyber-panel-active');
+        verdict.textContent = 'A+ SETUP // CLEAR TO EXECUTE';
+        verdict.className = 'font-mono-tech text-base sm:text-lg font-extrabold text-[#00f0ff] mt-0.5';
+        subtext.textContent = gkState.bias === 'Counter-Trend'
+          ? 'All 6 confluences confirmed. Counter-trend active: keep 0.01 lot & take partials at 4H opposing structure.'
+          : 'All 6 confluences confirmed (POI + Sweep + CHoCH/BB + BOS). Execute plan and let runners trail.';
       } else {
-        form.classList.add('hidden');
+        statusCard.classList.remove('cyber-panel-active');
+        verdict.textContent = `LOCKED // ${6 - count} CONFIRMATION${6 - count > 1 ? 'S' : ''} MISSING`;
+        verdict.className = 'font-mono-tech text-base sm:text-lg font-extrabold text-[#ff335f] mt-0.5';
+        subtext.textContent = 'Do not guess or force entries. Wait for HTF POI + Liquidity Sweep + CHoCH/BB + BOS.';
       }
     }
 
-    function cancelEditForm() {
-      document.getElementById('journalForm').classList.add('hidden');
+    // ==================== RISK CALCULATOR ====================
+    function updateCalculator() {
+      const pair = document.getElementById('calc-pair').value;
+      const lot = parseFloat(document.getElementById('calc-lot').value) || 0;
+      const sl = parseFloat(document.getElementById('calc-sl').value) || 0;
+      const tp = parseFloat(document.getElementById('calc-tp').value) || 0;
+
+      const pipVal = (pair === 'XAUUSD' || pair === 'BTCUSD') ? 10 : 10;
+      const riskUsd = lot * sl * (pipVal / 10);
+      const rewardUsd = lot * tp * (pipVal / 10);
+      const rr = sl > 0 ? (tp / sl).toFixed(1) : '0.0';
+
+      document.getElementById('calc-risk-usd').textContent = `$${riskUsd.toFixed(2)}`;
+      document.getElementById('calc-reward-usd').textContent = `$${rewardUsd.toFixed(2)}`;
+      document.getElementById('calc-rr').textContent = `1 : ${rr}`;
     }
 
-    function saveJournalEntry(e) {
-      e.preventDefault();
-      const editId = document.getElementById('editEntryId').value;
-      const confs = [];
-      document.querySelectorAll('.entry-conf:checked').forEach(cb => confs.push(cb.value));
+    ['calc-pair', 'calc-lot', 'calc-sl', 'calc-tp'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateCalculator);
+    });
+    updateCalculator();
 
+    // ==================== MODAL & FORM LOGIC ====================
+    const modal = document.getElementById('entry-modal');
+    const form = document.getElementById('trade-form');
+
+    function openModal(prefill = {}) {
+      form.reset();
+      document.getElementById('entry-id').value = prefill.id || '';
+      document.getElementById('modal-title').textContent = prefill.id ? 'EDIT TERMINAL ENTRY' : 'LOG EXECUTION ENTRY';
+      document.getElementById('entry-date').value = prefill.date || new Date().toISOString().split('T')[0];
+      document.getElementById('entry-type').value = prefill.type || 'TRADE';
+      document.getElementById('entry-pair').value = prefill.pair || document.getElementById('calc-pair').value || 'BTCUSD';
+      document.getElementById('entry-dir').value = prefill.dir || 'SHORT';
+      document.getElementById('entry-session').value = prefill.session || gkState.session;
+      document.getElementById('entry-bias').value = prefill.bias || gkState.bias;
+      document.getElementById('entry-emotion').value = prefill.emotion || 'Patient';
+      document.getElementById('entry-pnl').value = prefill.pnl !== undefined ? prefill.pnl : 0;
+      document.getElementById('entry-potential').value = prefill.potential !== undefined ? prefill.potential : 0;
+      document.getElementById('entry-grade').value = prefill.grade || 8;
+      document.getElementById('entry-notes').value = prefill.notes || '';
+
+      const conf = prefill.confluences || gkState.checks;
+      document.getElementById('conf-poi').checked = !!conf.poi;
+      document.getElementById('conf-sweep').checked = !!conf.sweep;
+      document.getElementById('conf-choch').checked = !!conf.choch;
+      document.getElementById('conf-bb').checked = !!conf.bb;
+      document.getElementById('conf-bos').checked = !!conf.bos;
+
+      togglePnlVisibility();
+      modal.classList.remove('hidden');
+    }
+
+    function togglePnlVisibility() {
+      const isNoTrade = document.getElementById('entry-type').value === 'NO_TRADE';
+      if (isNoTrade) {
+        document.getElementById('entry-pnl').value = 0;
+        document.getElementById('entry-dir').value = 'NONE';
+      }
+    }
+    document.getElementById('entry-type').addEventListener('change', togglePnlVisibility);
+
+    document.getElementById('open-new-entry-btn').addEventListener('click', () => openModal());
+    document.getElementById('send-to-journal-btn').addEventListener('click', () => {
+      openModal({
+        type: 'TRADE',
+        pair: document.getElementById('calc-pair').value,
+        session: gkState.session,
+        bias: gkState.bias,
+        confluences: { ...gkState.checks }
+      });
+    });
+    document.getElementById('log-notrade-btn').addEventListener('click', () => {
+      openModal({
+        type: 'NO_TRADE',
+        pair: document.getElementById('calc-pair').value,
+        dir: 'NONE',
+        session: gkState.session,
+        bias: gkState.bias,
+        emotion: 'Disciplined',
+        pnl: 0,
+        grade: 10,
+        confluences: { ...gkState.checks },
+        notes: 'Setup did not tap zone cleanly or missing confluence. Did not chase. +10 Discipline.'
+      });
+    });
+
+    document.getElementById('close-modal-btn').addEventListener('click', () => modal.classList.add('hidden'));
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const id = document.getElementById('entry-id').value;
       const entryObj = {
-        id: editId || 'log-' + Date.now(),
-        date: document.getElementById('entryDate').value,
-        pair: document.getElementById('entryPair').value,
-        session: document.getElementById('entrySession').value,
-        direction: document.getElementById('entryDirection').value,
-        alignment: document.getElementById('entryAlignment').value,
-        onPlan: document.getElementById('entryOnPlan').value === 'true',
-        confluences: confs,
-        pnl: parseFloat(document.getElementById('entryPnl').value) || 0,
-        potential: parseFloat(document.getElementById('entryPotential').value) || 0,
-        status: document.getElementById('entryStatus').value,
-        emotion: document.getElementById('entryEmotion').value,
-        grade: parseInt(document.getElementById('entryGrade').value, 10) || 5,
-        notes: document.getElementById('entryNotes').value.trim()
+        id: id || 'log-' + Date.now(),
+        date: document.getElementById('entry-date').value,
+        type: document.getElementById('entry-type').value,
+        pair: document.getElementById('entry-pair').value.toUpperCase().trim(),
+        dir: document.getElementById('entry-dir').value,
+        session: document.getElementById('entry-session').value,
+        bias: document.getElementById('entry-bias').value,
+        emotion: document.getElementById('entry-emotion').value,
+        pnl: parseFloat(document.getElementById('entry-pnl').value) || 0,
+        potential: parseFloat(document.getElementById('entry-potential').value) || 0,
+        grade: parseInt(document.getElementById('entry-grade').value, 10) || 5,
+        confluences: {
+          poi: document.getElementById('conf-poi').checked,
+          sweep: document.getElementById('conf-sweep').checked,
+          choch: document.getElementById('conf-choch').checked,
+          bb: document.getElementById('conf-bb').checked,
+          bos: document.getElementById('conf-bos').checked
+        },
+        notes: document.getElementById('entry-notes').value.trim()
       };
 
-      if (editId) {
-        const idx = tradeLogs.findIndex(item => item.id === editId);
-        if (idx !== -1) tradeLogs[idx] = entryObj;
-        showToast('Journal entry updated');
+      if (id) {
+        logs = logs.map(item => item.id === id ? entryObj : item);
       } else {
-        tradeLogs.unshift(entryObj);
-        showToast('Trade logged to terminal');
+        logs.push(entryObj);
       }
 
-      saveLogsToStorage();
-      cancelEditForm();
-      renderJournal();
-      updateDashboard();
+      modal.classList.add('hidden');
+      saveLogs(logs);
+    });
+
+    // ==================== HELPER: IS ON PLAN ====================
+    function isOnPlan(entry) {
+      const c = entry.confluences || {};
+      return !!(c.poi && c.sweep && c.choch && c.bb && c.bos);
     }
 
-    function editJournalEntry(id) {
-      const item = tradeLogs.find(t => t.id === id);
-      if (!item) return;
-
-      document.getElementById('editEntryId').value = item.id;
-      document.getElementById('formHeaderTitle').textContent = `EDIT LOG // ${item.date}`;
-      document.getElementById('entryDate').value = item.date;
-      document.getElementById('entryPair').value = item.pair;
-      document.getElementById('entrySession').value = item.session;
-      document.getElementById('entryDirection').value = item.direction;
-      document.getElementById('entryAlignment').value = item.alignment || 'HTF Aligned';
-      document.getElementById('entryOnPlan').value = item.onPlan ? 'true' : 'false';
-      document.getElementById('entryPnl').value = item.pnl;
-      document.getElementById('entryPotential').value = item.potential || 0;
-      document.getElementById('entryStatus').value = item.status || 'Closed';
-      document.getElementById('entryEmotion').value = item.emotion || 'Patient';
-      document.getElementById('entryGrade').value = item.grade || 8;
-      document.getElementById('gradeDisplay').textContent = `${item.grade || 8} / 10`;
-      document.getElementById('entryNotes').value = item.notes || '';
-
-      document.querySelectorAll('.entry-conf').forEach(cb => {
-        cb.checked = (item.confluences || []).includes(cb.value);
+    // ==================== JOURNAL RENDERING ====================
+    document.querySelectorAll('.journal-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.journal-filter').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        renderJournal();
       });
-
-      const form = document.getElementById('journalForm');
-      form.classList.remove('hidden');
-      form.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function deleteJournalEntry(id) {
-      openConfirmModal(
-        'DELETE JOURNAL LOG',
-        'Remove this entry permanently from your local trading vault?',
-        () => {
-          tradeLogs = tradeLogs.filter(t => t.id !== id);
-          saveLogsToStorage();
-          renderJournal();
-          updateDashboard();
-          showToast('Entry deleted');
-        }
-      );
-    }
-
-    function setJournalFilter(filter) {
-      currentFilter = filter;
-      document.querySelectorAll('.filter-chip').forEach(btn => {
-        const active = btn.dataset.filter === filter;
-        btn.className = active
-          ? 'filter-chip px-3 py-1.5 rounded-lg font-mono-tech text-xs font-bold bg-[#00d2ff]/20 border border-[#00d2ff] text-[#f4f8ff] whitespace-nowrap'
-          : 'filter-chip px-3 py-1.5 rounded-lg font-mono-tech text-xs bg-[#08101c] border border-slate-800 text-slate-400 whitespace-nowrap';
-      });
-      renderJournal();
-    }
+    });
 
     function renderJournal() {
-      const feed = document.getElementById('journalFeed');
-      let filtered = [...tradeLogs].sort((a, b) => b.date.localeCompare(a.date));
+      const container = document.getElementById('journal-list');
+      const sorted = [...logs].sort((a, b) => b.date.localeCompare(a.date));
 
-      if (currentFilter === 'ON_PLAN') {
-        filtered = filtered.filter(t => t.onPlan);
-      } else if (currentFilter === 'OFF_PLAN') {
-        filtered = filtered.filter(t => !t.onPlan);
-      } else if (currentFilter === 'NO_TRADE') {
-        filtered = filtered.filter(t => t.direction === 'No Trade');
-      }
+      const filtered = sorted.filter(item => {
+        if (currentFilter === 'ON_PLAN') return isOnPlan(item);
+        if (currentFilter === 'OFF_PLAN') return item.type === 'TRADE' && !isOnPlan(item);
+        if (currentFilter === 'NO_TRADE') return item.type === 'NO_TRADE';
+        return true;
+      });
 
       if (filtered.length === 0) {
-        feed.innerHTML = `
-          <div class="cyber-card p-6 text-center font-mono-tech text-xs text-slate-400">
-            NO LOGS MATCHING FILTER [${currentFilter}]
-          </div>
-        `;
+        container.innerHTML = `<div class="cyber-panel rounded-xl p-6 text-center font-mono-tech text-xs text-[#8ea9c9]">NO LOGS MATCH THIS FILTER.</div>`;
         return;
       }
 
-      feed.innerHTML = filtered.map(item => {
-        const pnlVal = parseFloat(item.pnl) || 0;
-        const potVal = parseFloat(item.potential) || 0;
-        const isOpen = item.status === 'Open';
-        const isNoTrade = item.direction === 'No Trade';
+      container.innerHTML = filtered.map(item => {
+        const onPlan = isOnPlan(item);
+        const isNoTrade = item.type === 'NO_TRADE';
+        const pnlColor = isNoTrade
+          ? 'text-[#00d2ff]'
+          : (item.pnl >= 0 ? 'text-[#00f0ff]' : 'text-[#ff335f]');
+        const pnlText = isNoTrade
+          ? '$0.00 (NO TRADE)'
+          : `${item.pnl >= 0 ? '+' : '-'}$${Math.abs(item.pnl).toFixed(2)}`;
 
-        let pnlText = `${pnlVal >= 0 ? '+' : '-'}$${Math.abs(pnlVal).toFixed(2)}`;
-        let pnlColor = pnlVal > 0 ? 'glow-text-cyan' : pnlVal < 0 ? 'text-red-400' : 'text-slate-300';
-        if (isOpen) {
-          pnlText = `$${pnlVal.toFixed(2)} (OPEN)`;
-          pnlColor = 'text-[#00d2ff]';
-        } else if (isNoTrade) {
-          pnlText = '$0.00 (NO TRADE)';
-          pnlColor = 'text-[#f4f8ff]';
-        }
-
-        const planBadge = item.onPlan
-          ? '<span class="px-2 py-0.5 rounded bg-[#00d2ff]/15 border border-[#00d2ff]/50 text-[#00d2ff]">ON-PLAN</span>'
-          : '<span class="px-2 py-0.5 rounded bg-red-500/15 border border-red-500/40 text-red-400">OFF-PLAN</span>';
-
-        const dirBadge = item.direction === 'Long'
-          ? '<span class="text-emerald-400 font-bold">LONG</span>'
-          : item.direction === 'Short'
-          ? '<span class="text-amber-300 font-bold">SHORT</span>'
-          : '<span class="text-[#00d2ff] font-bold">NO TRADE</span>';
-
-        const confTags = (item.confluences && item.confluences.length)
-          ? item.confluences.map(c => `<span class="px-2 py-0.5 rounded bg-[#040912] border border-slate-700 text-[10px] text-slate-300">${c}</span>`).join('')
-          : '<span class="text-[10px] text-slate-500 italic">No SMC confluences logged</span>';
+        const c = item.confluences || {};
+        const badges = [
+          c.poi ? 'POI' : null,
+          c.sweep ? 'SWEEP' : null,
+          c.choch ? 'CHoCH' : null,
+          c.bb ? 'BB' : null,
+          c.bos ? 'BOS' : null
+        ].filter(Boolean);
 
         return `
-          <article class="cyber-card p-4 space-y-2.5">
+          <article class="cyber-panel rounded-xl p-4 space-y-2.5">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <div class="flex flex-wrap items-center gap-2 font-mono-tech text-xs">
-                  <span class="text-slate-400">${item.date}</span>
-                  <span class="text-[#f4f8ff] font-extrabold">${item.pair}</span>
-                  ${dirBadge}
-                  <span class="text-[10px] text-slate-400">[${item.session}]</span>
+                <div class="flex items-center gap-2 flex-wrap font-mono-tech text-xs">
+                  <span class="text-[#8ea9c9]">${item.date}</span>
+                  <span class="font-bold text-white">${item.pair}</span>
+                  <span class="font-bold ${item.dir === 'LONG' ? 'text-[#00f0ff]' : (item.dir === 'SHORT' ? 'text-[#ff335f]' : 'text-[#8ea9c9]')}">${item.dir}</span>
+                  <span class="text-[#8ea9c9]">[${item.session}]</span>
                 </div>
-                <div class="flex flex-wrap items-center gap-1.5 font-mono-tech text-[10px] mt-1.5">
-                  ${planBadge}
-                  <span class="px-2 py-0.5 rounded bg-[#040912] border border-slate-800 text-slate-300">${item.alignment || 'HTF Aligned'}</span>
-                  <span class="px-2 py-0.5 rounded bg-[#0077ff]/20 border border-[#0077ff]/40 text-[#f4f8ff]">${item.emotion}</span>
+                <div class="flex items-center gap-1.5 flex-wrap mt-1.5 font-mono-tech text-[10px]">
+                  <span class="px-2 py-0.5 rounded ${onPlan ? 'bg-[#00d2ff]/20 text-[#00f0ff] border border-[#00d2ff]/40' : 'bg-[#ff335f]/20 text-[#ff335f] border border-[#ff335f]/40'}">
+                    ${onPlan ? 'ON-PLAN' : 'OFF-PLAN'}
+                  </span>
+                  <span class="px-2 py-0.5 rounded bg-white/5 text-[#8ea9c9] border border-white/10">${item.bias}</span>
+                  <span class="px-2 py-0.5 rounded bg-[#0077ff]/20 text-[#00d2ff] border border-[#0077ff]/40">${item.emotion}</span>
                 </div>
               </div>
-              <div class="text-right font-mono-tech">
+              <div class="text-right font-mono-tech shrink-0">
                 <div class="text-sm sm:text-base font-extrabold ${pnlColor}">${pnlText}</div>
-                ${potVal > 0 ? `<div class="text-[10px] text-amber-300 mt-0.5">Potential: $${potVal.toFixed(2)}</div>` : ''}
-                <div class="text-[10px] text-slate-400 mt-0.5">Grade: ${item.grade || 8}/10</div>
+                ${item.potential > 0 ? `<div class="text-[10px] text-[#ffb800]">Potential: $${Number(item.potential).toFixed(2)}</div>` : ''}
+                <div class="text-[10px] text-[#8ea9c9]">Grade: ${item.grade}/10</div>
               </div>
             </div>
 
-            <div class="flex flex-wrap gap-1.5 pt-0.5">
-              ${confTags}
+            <div class="flex flex-wrap gap-1.5 font-mono-tech text-[10px]">
+              ${badges.length > 0
+                ? badges.map(b => `<span class="px-2 py-0.5 rounded bg-[#040c18] border border-[#00d2ff]/30 text-white">${b}</span>`).join('')
+                : `<span class="italic text-[#8ea9c9]">No SMC confluences logged</span>`
+              }
             </div>
 
-            ${item.notes ? `<p class="text-xs text-slate-200 bg-[#040912]/90 border border-slate-800/80 rounded-xl p-2.5 leading-relaxed">${escapeHtml(item.notes)}</p>` : ''}
+            ${item.notes ? `<p class="text-xs text-white/90 bg-[#03070e] border border-white/10 rounded-lg p-2.5 leading-relaxed">${item.notes}</p>` : ''}
 
-            <div class="flex justify-end gap-3 pt-1 font-mono-tech text-[11px]">
-              <button onclick="editJournalEntry('${item.id}')" class="text-[#00d2ff] hover:underline">EDIT</button>
-              <button onclick="deleteJournalEntry('${item.id}')" class="text-red-400 hover:underline">DELETE</button>
+            <div class="flex justify-end gap-3 font-mono-tech text-[11px] pt-0.5">
+              <button type="button" onclick="editLog('${item.id}')" class="text-[#00d2ff] hover:underline">EDIT</button>
+              <button type="button" onclick="deleteLog('${item.id}')" class="text-[#ff335f] hover:underline">DELETE</button>
             </div>
           </article>
         `;
       }).join('');
     }
 
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    window.editLog = function(id) {
+      const found = logs.find(l => l.id === id);
+      if (found) openModal(found);
+    };
+
+    window.deleteLog = function(id) {
+      if (confirm('Delete this journal log?')) {
+        logs = logs.filter(l => l.id !== id);
+        saveLogs(logs);
+      }
+    };
+
+    // ==================== ANALYTICS & EQUITY CURVE ====================
+    function renderAnalytics() {
+      const trades = logs.filter(l => l.type === 'TRADE');
+      const noTrades = logs.filter(l => l.type === 'NO_TRADE');
+      const wins = trades.filter(t => t.pnl > 0);
+      const losses = trades.filter(t => t.pnl < 0);
+
+      const netPnl = trades.reduce((acc, t) => acc + t.pnl, 0);
+      const grossWin = wins.reduce((acc, t) => acc + t.pnl, 0);
+      const grossLoss = Math.abs(losses.reduce((acc, t) => acc + t.pnl, 0));
+
+      const winRate = trades.length ? ((wins.length / trades.length) * 100).toFixed(1) : '0.0';
+      const pf = grossLoss > 0 ? (grossWin / grossLoss).toFixed(2) : (grossWin > 0 ? 'MAX' : '0.00');
+      const avgWin = wins.length ? (grossWin / wins.length).toFixed(2) : '0.00';
+      const avgLoss = losses.length ? (grossLoss / losses.length).toFixed(2) : '0.00';
+
+      const onPlanLogs = logs.filter(l => isOnPlan(l));
+      const compliance = logs.length ? ((onPlanLogs.length / logs.length) * 100).toFixed(0) : '0';
+
+      const netEl = document.getElementById('kpi-net-pnl');
+      netEl.textContent = `${netPnl >= 0 ? '+' : '-'}$${Math.abs(netPnl).toFixed(2)}`;
+      netEl.className = `font-mono-tech text-xl font-extrabold mt-1 ${netPnl >= 0 ? 'text-[#00f0ff]' : 'text-[#ff335f]'}`;
+
+      document.getElementById('kpi-trade-count').textContent = `${trades.length} Executed`;
+      document.getElementById('kpi-win-rate').textContent = `${winRate}%`;
+      document.getElementById('kpi-wl-split').textContent = `${wins.length}W / ${losses.length}L`;
+      document.getElementById('kpi-pf').textContent = pf;
+      document.getElementById('kpi-avg-rr').textContent = `Avg: +$${avgWin} / -$${avgLoss}`;
+      document.getElementById('kpi-compliance').textContent = `${compliance}%`;
+      document.getElementById('kpi-discipline-pts').textContent = `${noTrades.length} No-Trade Saves`;
+
+      // Early exit capture tracker
+      const potentialTotal = wins.reduce((acc, w) => acc + (w.potential > 0 ? w.potential : w.pnl), 0);
+      const capturePct = potentialTotal > 0 ? ((grossWin / potentialTotal) * 100).toFixed(0) : '0';
+      document.getElementById('realized-wins-val').textContent = `$${grossWin.toFixed(2)}`;
+      document.getElementById('potential-wins-val').textContent = `$${potentialTotal.toFixed(2)}`;
+      document.getElementById('capture-rate-badge').textContent = `${capturePct}% CAPTURED`;
+      document.getElementById('runner-insight').textContent = potentialTotal > grossWin
+        ? `You left $${(potentialTotal - grossWin).toFixed(2)} on the table across winning trades. Use 50% partials + 5M/15M structure trail.`
+        : 'Great target capture on winning runners.';
+
+      // Breakdowns
+      const onPlanTrades = trades.filter(t => isOnPlan(t));
+      const offPlanTrades = trades.filter(t => !isOnPlan(t));
+      const htfTrades = trades.filter(t => t.bias === 'HTF Aligned');
+      const ctTrades = trades.filter(t => t.bias === 'Counter-Trend');
+
+      function statRow(label, arr) {
+        const w = arr.filter(x => x.pnl > 0).length;
+        const wr = arr.length ? Math.round((w / arr.length) * 100) : 0;
+        const sum = arr.reduce((a, b) => a + b.pnl, 0);
+        return `
+          <div class="flex items-center justify-between bg-[#030812] p-2.5 rounded-lg border border-white/10">
+            <div>
+              <div class="text-white font-bold">${label}</div>
+              <div class="text-[10px] text-[#8ea9c9]">${arr.length} trades | ${wr}% WR</div>
+            </div>
+            <div class="font-bold ${sum >= 0 ? 'text-[#00f0ff]' : 'text-[#ff335f]'}">
+              ${sum >= 0 ? '+' : '-'}$${Math.abs(sum).toFixed(2)}
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('plan-breakdown-list').innerHTML =
+        statRow('ON-PLAN (FULL STACK)', onPlanTrades) +
+        statRow('OFF-PLAN / MISSING', offPlanTrades);
+
+      document.getElementById('session-breakdown-list').innerHTML =
+        statRow('HTF ALIGNED', htfTrades) +
+        statRow('COUNTER-TREND', ctTrades);
+
+      drawEquityCurve(trades);
     }
 
-    /* =========================================================================
-       7. BACKUP, IMPORT & EXPORT (GitHub / Cross-Device Sync)
-    ========================================================================= */
-    function exportJsonFile() {
-      const dataStr = JSON.stringify(tradeLogs, null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json' });
+    function drawEquityCurve(trades) {
+      const canvas = document.getElementById('equity-canvas');
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+
+      const w = rect.width;
+      const h = rect.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const chrono = [...trades].sort((a, b) => a.date.localeCompare(b.date));
+      const points = [0];
+      let running = 0;
+      chrono.forEach(t => {
+        running += t.pnl;
+        points.push(running);
+      });
+
+      const minVal = Math.min(...points, -5);
+      const maxVal = Math.max(...points, 10);
+      const range = maxVal - minVal || 1;
+      const pad = 16;
+
+      // Zero baseline
+      const zeroY = h - pad - ((0 - minVal) / range) * (h - pad * 2);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(pad, zeroY);
+      ctx.lineTo(w - pad, zeroY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      if (points.length < 2) return;
+
+      // Line
+      ctx.strokeStyle = '#00d2ff';
+      ctx.lineWidth = 2.5;
+      ctx.shadowColor = '#00d2ff';
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+
+      points.forEach((val, idx) => {
+        const x = pad + (idx / (points.length - 1)) * (w - pad * 2);
+        const y = h - pad - ((val - minVal) / range) * (h - pad * 2);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Dots
+      points.forEach((val, idx) => {
+        const x = pad + (idx / (points.length - 1)) * (w - pad * 2);
+        const y = h - pad - ((val - minVal) / range) * (h - pad * 2);
+        ctx.fillStyle = val >= 0 ? '#f8fbff' : '#ff335f';
+        ctx.beginPath();
+        ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    // ==================== BACKUP EXPORT / IMPORT ====================
+    document.getElementById('export-json-btn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(logs, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      const today = new Date().toISOString().split('T')[0];
       a.href = url;
-      a.download = `smc-matrix-journal-${today}.json`;
-      document.body.appendChild(a);
+      a.download = `smc-terminal-backup-${new Date().toISOString().split('T')[0]}.json`;
       a.click();
-      document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('Backup JSON downloaded');
-    }
+    });
 
-    function importJsonFile(event) {
-      const file = event.target.files[0];
+    document.getElementById('import-json-input').addEventListener('change', e => {
+      const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function (e) {
+      reader.onload = ev => {
         try {
-          const parsed = JSON.parse(e.target.result);
-          if (!Array.isArray(parsed)) throw new Error('Invalid format');
-          tradeLogs = parsed;
-          saveLogsToStorage();
-          renderJournal();
-          updateDashboard();
-          showToast(`Imported ${tradeLogs.length} journal logs`);
+          const imported = JSON.parse(ev.target.result);
+          if (Array.isArray(imported)) {
+            logs = imported;
+            saveLogs(logs);
+            alert('Backup imported successfully!');
+          }
         } catch (err) {
-          showToast('Error: Invalid JSON backup file');
+          alert('Invalid JSON backup file.');
         }
       };
       reader.readAsText(file);
-    }
+    });
 
-    function copyRawJson() {
-      const box = document.getElementById('rawJsonBox');
-      box.value = JSON.stringify(tradeLogs, null, 2);
-      box.select();
-      box.setSelectionRange(0, 99999);
-      try {
-        document.execCommand('copy');
-        showToast('Raw JSON copied to clipboard');
-      } catch (e) {
-        showToast('Select and copy text manually');
+    document.getElementById('restore-defaults-btn').addEventListener('click', () => {
+      if (confirm('Restore default 11-27 to 12-04 journal logs?')) {
+        logs = [...DEFAULT_LOGS];
+        saveLogs(logs);
       }
-    }
+    });
 
-    function restoreFromRawJson() {
-      try {
-        const raw = document.getElementById('rawJsonBox').value.trim();
-        const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed)) throw new Error('Must be an array');
-        tradeLogs = parsed;
-        saveLogsToStorage();
-        renderJournal();
-        updateDashboard();
-        showToast(`Restored ${tradeLogs.length} entries from JSON`);
-      } catch (e) {
-        showToast('Invalid JSON format pasted');
-      }
-    }
-
-    function confirmResetDemo() {
-      openConfirmModal(
-        'RESTORE DEMO JOURNAL',
-        'Replace current entries with your pre-loaded 11-27 to 12-02 XAUUSD journal logs?',
-        () => {
-          tradeLogs = JSON.parse(JSON.stringify(DEFAULT_LOGS));
-          saveLogsToStorage();
-          renderJournal();
-          updateDashboard();
-          showToast('Demo logs restored');
-        }
-      );
-    }
-
-    function confirmClearAll() {
-      openConfirmModal(
-        'WIPE ALL JOURNAL DATA',
-        'Delete every trade log from this device? Make sure you exported a JSON backup first.',
-        () => {
-          tradeLogs = [];
-          saveLogsToStorage();
-          renderJournal();
-          updateDashboard();
-          showToast('All local logs wiped');
-        }
-      );
-    }
-
-    /* =========================================================================
-       8. INITIALIZATION ON WINDOW LOAD
-    ========================================================================= */
-    window.onload = function () {
-      resizeMatrix();
-      setInterval(drawMatrix, 55);
-
-      loadLogs();
-      calculateRisk();
-      updateGatekeeper();
+    function renderAll() {
       renderJournal();
-      updateDashboard();
+      renderAnalytics();
+    }
 
-      updateClock();
-      setInterval(updateClock, 1000);
-
-      // Equity canvas pointer & touch inspection
-      const eqCanvas = document.getElementById('equityCanvas');
-      eqCanvas.addEventListener('mousemove', e => handleEquityInspect(e.clientX));
-      eqCanvas.addEventListener('touchstart', e => {
-        if (e.touches.length) handleEquityInspect(e.touches[0].clientX);
-      }, { passive: true });
-      eqCanvas.addEventListener('touchmove', e => {
-        if (e.touches.length) handleEquityInspect(e.touches[0].clientX);
-      }, { passive: true });
-
-      window.addEventListener('resize', () => {
-        resizeMatrix();
-        if (!document.getElementById('tab-terminal').classList.contains('hidden')) {
-          updateDashboard();
-        }
-      });
-    };
+    renderAll();
   </script>
 </body>
 </html>
