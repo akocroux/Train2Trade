@@ -15,7 +15,7 @@
     :root {
       --bg-void: #03060a;
       --bg-slate: #08101c;
-      --bg-card: rgba(8, 16, 28, 0.9);
+      --bg-card: rgba(8, 16, 28, 0.92);
       --electric-cyan: #00d2ff;
       --electric-blue: #0077ff;
       --ice-white: #f8fbff;
@@ -174,6 +174,67 @@
   <canvas id="matrix-canvas"></canvas>
   <div class="scanlines"></div>
 
+  <!-- ==================== AUTHENTICATION GATE OVERLAY ==================== -->
+  <div id="auth-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#03060a]/95 backdrop-blur-md overflow-y-auto">
+    <div class="w-full max-w-md cyber-panel cyber-panel-active rounded-2xl p-6 space-y-5 my-auto">
+      <div class="text-center space-y-1.5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#00d2ff]/10 border border-[#00d2ff]/40 font-mono-tech text-[10px] text-[#00f0ff]">
+          <span class="w-2 h-2 rounded-full bg-[#00f0ff] animate-pulse"></span>
+          CLOUD TERMINAL // MULTI-USER SYNC
+        </div>
+        <h1 class="font-mono-tech text-base sm:text-lg font-extrabold tracking-wider text-white pt-1">
+          AKOCROUX <span class="text-[#00d2ff]">//</span> PRETRADING CHECKLIST &amp; JOURNAL
+        </h1>
+        <p class="font-mono-tech text-[11px] text-[#8ea9c9]">
+          1W–1H POI &rarr; 15M–3M SWEEP &rarr; CHoCH/BB &rarr; BOS
+        </p>
+      </div>
+
+      <!-- Mode Toggle -->
+      <div class="grid grid-cols-2 gap-1.5 bg-[#030812] p-1 rounded-xl border border-white/10">
+        <button type="button" id="auth-tab-signin" class="pill-select active font-mono-tech text-xs py-2 rounded-lg font-bold">SIGN IN</button>
+        <button type="button" id="auth-tab-signup" class="pill-select font-mono-tech text-xs py-2 rounded-lg font-bold">CREATE ACCOUNT</button>
+      </div>
+
+      <div id="auth-error-box" class="hidden rounded-lg bg-[#ff335f]/15 border border-[#ff335f]/50 p-3 font-mono-tech text-xs text-[#ff335f]"></div>
+
+      <form id="email-auth-form" class="space-y-3">
+        <div id="signup-name-wrap" class="hidden">
+          <label class="block font-mono-tech text-[10px] text-[#8ea9c9] mb-1">TRADER HANDLE / NAME</label>
+          <input type="text" id="auth-name" placeholder="e.g. Roux" class="cyber-input w-full rounded-lg px-3 py-2.5 text-xs" />
+        </div>
+        <div>
+          <label class="block font-mono-tech text-[10px] text-[#8ea9c9] mb-1">EMAIL ADDRESS</label>
+          <input type="email" id="auth-email" required placeholder="trader@email.com" class="cyber-input w-full rounded-lg px-3 py-2.5 text-xs" />
+        </div>
+        <div>
+          <label class="block font-mono-tech text-[10px] text-[#8ea9c9] mb-1">PASSWORD (MIN 6 CHARS)</label>
+          <input type="password" id="auth-password" required minlength="6" placeholder="••••••••" class="cyber-input w-full rounded-lg px-3 py-2.5 text-xs" />
+        </div>
+        <button type="submit" id="auth-submit-btn" class="btn-electric w-full font-mono-tech text-xs py-3 rounded-lg uppercase tracking-wider">
+          ACCESS TERMINAL &rarr;
+        </button>
+      </form>
+
+      <div class="relative flex items-center justify-center">
+        <div class="border-t border-white/10 w-full"></div>
+        <span class="bg-[#08101c] px-3 font-mono-tech text-[10px] text-[#8ea9c9]">OR</span>
+        <div class="border-t border-white/10 w-full"></div>
+      </div>
+
+      <button type="button" id="google-signin-btn" class="btn-outline-cyber w-full font-mono-tech text-xs py-3 rounded-lg flex items-center justify-center gap-2.5 font-semibold">
+        <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
+        CONTINUE WITH GOOGLE
+      </button>
+
+      <div class="text-center pt-1">
+        <button type="button" id="offline-mode-btn" class="font-mono-tech text-[11px] text-[#8ea9c9] hover:text-[#00d2ff] underline">
+          Continue in Local Offline Mode (Device Only)
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Top Header -->
   <header class="sticky top-0 z-30 cyber-panel border-x-0 border-t-0 px-4 py-3">
     <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
@@ -184,9 +245,14 @@
             AKOCROUX <span class="text-[#00d2ff]">//</span> PRETRADING CHECKLIST &amp; JOURNAL
           </h1>
         </div>
-        <p class="font-mono-tech text-[10px] text-[#8ea9c9] tracking-widest mt-0.5 truncate">
-          1W-1H POI &rarr; 15M-3M SWEEP &rarr; CHoCH/BB &rarr; BOS
-        </p>
+        <div class="flex items-center gap-2 mt-0.5 flex-wrap">
+          <span id="user-status-pill" class="font-mono-tech text-[10px] text-[#00f0ff] truncate max-w-[200px]">
+            CONNECTING...
+          </span>
+          <button type="button" id="signout-btn" class="font-mono-tech text-[10px] text-[#ff335f] hover:underline">
+            [LOGOUT]
+          </button>
+        </div>
       </div>
       <div class="text-right shrink-0">
         <div id="live-clock" class="font-mono-tech text-xs font-bold text-[#00d2ff]">--:--:--</div>
@@ -367,7 +433,6 @@
 
     <!-- ==================== TAB 2: TERMINAL (ANALYTICS) ==================== -->
     <section id="tab-terminal" class="hidden space-y-4">
-      <!-- Primary KPI Grid -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <div class="cyber-panel rounded-xl p-3.5">
           <span class="font-mono-tech text-[10px] text-[#8ea9c9] uppercase">NET P&amp;L</span>
@@ -391,7 +456,6 @@
         </div>
       </div>
 
-      <!-- Early Exit & Money Left on Table Tracker -->
       <div class="cyber-panel rounded-xl p-4 space-y-2.5">
         <div class="flex items-center justify-between">
           <h3 class="font-mono-tech text-xs font-bold uppercase tracking-wider text-[#00d2ff]">
@@ -414,7 +478,6 @@
         </p>
       </div>
 
-      <!-- Equity Curve Canvas -->
       <div class="cyber-panel rounded-xl p-4 space-y-2">
         <div class="flex items-center justify-between">
           <h3 class="font-mono-tech text-xs font-bold uppercase tracking-wider text-[#00d2ff]">
@@ -427,7 +490,6 @@
         </div>
       </div>
 
-      <!-- Edge Breakdown: On-Plan vs Off-Plan & Session -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div class="cyber-panel rounded-xl p-4 space-y-2.5">
           <h3 class="font-mono-tech text-xs font-bold uppercase tracking-wider text-[#00d2ff]">
@@ -452,7 +514,6 @@
         </button>
       </div>
 
-      <!-- Filters -->
       <div class="flex gap-1.5 overflow-x-auto pb-1">
         <button type="button" data-filter="ALL" class="journal-filter pill-select active font-mono-tech text-[11px] px-3 py-1.5 rounded-lg shrink-0">ALL LOGS</button>
         <button type="button" data-filter="ON_PLAN" class="journal-filter pill-select font-mono-tech text-[11px] px-3 py-1.5 rounded-lg shrink-0">ON-PLAN (A+)</button>
@@ -460,12 +521,30 @@
         <button type="button" data-filter="NO_TRADE" class="journal-filter pill-select font-mono-tech text-[11px] px-3 py-1.5 rounded-lg shrink-0">NO-TRADE / DISCIPLINE</button>
       </div>
 
-      <!-- Journal Feed -->
       <div id="journal-list" class="space-y-3"></div>
     </section>
 
-    <!-- ==================== TAB 4: GALLERY, RULES & BACKUP ==================== -->
+    <!-- ==================== TAB 4: GALLERY, ADMIN & BACKUP ==================== -->
     <section id="tab-backup" class="hidden space-y-4">
+
+      <!-- Admin Activity Monitor (Visible ONLY to akocroux@gmail.com) -->
+      <div id="admin-monitor-card" class="hidden cyber-panel cyber-panel-active rounded-xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="font-mono-tech text-[10px] text-[#00f0ff] uppercase tracking-widest">ADMIN CONSOLE // AKOCROUX@GMAIL.COM</span>
+            <h3 class="font-mono-tech text-xs font-bold uppercase tracking-wider text-white mt-0.5">
+              USER REGISTRATION &amp; LOGIN ACTIVITY
+            </h3>
+          </div>
+          <button type="button" id="refresh-admin-events-btn" class="font-mono-tech text-[10px] px-2.5 py-1 rounded border border-[#00d2ff]/40 text-[#00d2ff] hover:bg-[#00d2ff]/10">
+            REFRESH
+          </button>
+        </div>
+        <div id="admin-events-list" class="space-y-1.5 max-h-56 overflow-y-auto font-mono-tech text-[11px]">
+          <div class="text-[#8ea9c9]">Loading activity logs...</div>
+        </div>
+      </div>
+
       <!-- Visual Reference Gallery -->
       <div class="cyber-panel rounded-xl p-4 space-y-3">
         <div class="flex items-center justify-between">
@@ -512,10 +591,10 @@
       <!-- Data Sync & Backup -->
       <div class="cyber-panel rounded-xl p-4 space-y-3">
         <h3 class="font-mono-tech text-xs font-bold uppercase tracking-wider text-[#00d2ff]">
-          DATA SYNC &amp; BACKUP (PHONE &harr; TABLET)
+          JSON BACKUP EXPORT / IMPORT
         </h3>
         <p class="text-xs text-[#8ea9c9] leading-relaxed">
-          Your journal is stored privately inside this browser's local storage. Export a JSON backup file to transfer logs between your phone and tablet or save to Google Drive.
+          Signed-in accounts sync automatically to the cloud across all devices. You can also export or import a local `.json` snapshot anytime.
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
           <button type="button" id="export-json-btn" class="btn-electric font-mono-tech text-xs py-3 rounded-lg uppercase">
@@ -531,11 +610,11 @@
       <div class="cyber-panel rounded-xl p-4 border-[#ff335f]/30">
         <div class="flex items-center justify-between">
           <div>
-            <h4 class="font-mono-tech text-xs font-bold text-[#ff335f]">RESET DEMO / SAMPLE DATA</h4>
-            <p class="text-[11px] text-[#8ea9c9] mt-0.5">Restore your pre-loaded 11-27 to 12-04 journal logs.</p>
+            <h4 class="font-mono-tech text-xs font-bold text-[#ff335f]">LOAD SAMPLE LOGS (11-27 TO 12-04)</h4>
+            <p class="text-[11px] text-[#8ea9c9] mt-0.5">Seed your current account with the 9 reference trades.</p>
           </div>
           <button type="button" id="restore-defaults-btn" class="font-mono-tech text-[11px] px-3 py-2 rounded border border-[#ff335f]/50 text-[#ff335f] hover:bg-[#ff335f]/10">
-            RESTORE
+            LOAD
           </button>
         </div>
       </div>
@@ -683,13 +762,63 @@
         </div>
 
         <button type="submit" class="btn-electric w-full font-mono-tech text-xs py-3 rounded-lg uppercase tracking-wider">
-          SAVE TO TERMINAL
+          SAVE TO CLOUD TERMINAL
         </button>
       </form>
     </div>
   </div>
 
-  <script>
+  <!-- Firebase Modular SDK + Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      addDoc,
+      getDocs,
+      query,
+      orderBy,
+      limit,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ==================== FIREBASE & ADMIN CONFIG ====================
+    const firebaseConfig = {
+      apiKey: "AIzaSyD-dhY0xqOFMZ1EN-InlchdepcZyg3VzVc",
+      authDomain: "learn2trade-ceecb.firebaseapp.com",
+      projectId: "learn2trade-ceecb",
+      storageBucket: "learn2trade-ceecb.firebasestorage.app",
+      messagingSenderId: "423763191342",
+      appId: "1:423763191342:web:176af234a1b62ed4f261bf",
+      measurementId: "G-JMPZ2Y7KZB"
+    };
+
+    const ADMIN_EMAIL = "akocroux@gmail.com";
+
+    // Optional: Add EmailJS keys here if you also want email pings on signup/login
+    const EMAILJS_PUBLIC_KEY = "";
+    const EMAILJS_SERVICE_ID = "";
+    const EMAILJS_TEMPLATE_ID = "";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+
     // ==================== MATRIX ELECTRIC BLUE RAIN ====================
     const matrixCanvas = document.getElementById('matrix-canvas');
     const mCtx = matrixCanvas.getContext('2d');
@@ -709,40 +838,35 @@
       mCtx.fillStyle = 'rgba(3, 6, 10, 0.08)';
       mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
       mCtx.font = '14px "JetBrains Mono", monospace';
-
       for (let i = 0; i < drops.length; i++) {
         const text = chars[Math.floor(Math.random() * chars.length)];
         const isBright = Math.random() > 0.92;
         mCtx.fillStyle = isBright ? '#f8fbff' : (Math.random() > 0.4 ? '#00d2ff' : '#0066cc');
         mCtx.fillText(text, i * 18, drops[i] * 18);
-
-        if (drops[i] * 18 > matrixCanvas.height && Math.random() > 0.975) {
-          drops[i] = 0;
-        }
+        if (drops[i] * 18 > matrixCanvas.height && Math.random() > 0.975) drops[i] = 0;
         drops[i]++;
       }
     }
     setInterval(drawMatrix, 55);
 
     // ==================== LIGHTBOX GALLERY ====================
-    function openLightbox(src, caption) {
+    window.openLightbox = function(src, caption) {
       document.getElementById('lightbox-img').src = src;
       document.getElementById('lightbox-caption').textContent = caption;
       document.getElementById('lightbox-modal').classList.remove('hidden');
-    }
-
-    function closeLightbox() {
+    };
+    window.closeLightbox = function() {
       document.getElementById('lightbox-modal').classList.add('hidden');
-    }
+    };
 
     // ==================== LIVE CLOCK & SESSION DETECTOR (PHT / UTC+8) ====================
     function updateClockAndSession() {
       const now = new Date();
-      const timeStr = now.toLocaleTimeString('en-US', { hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      document.getElementById('live-clock').textContent = timeStr;
+      document.getElementById('live-clock').textContent = now.toLocaleTimeString('en-US', {
+        hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
 
-      const utcHour = now.getUTCHours();
-      const phtHour = (utcHour + 8) % 24;
+      const phtHour = (now.getUTCHours() + 8) % 24;
       const badge = document.getElementById('session-badge');
 
       if (phtHour >= 7 && phtHour < 15) {
@@ -762,167 +886,316 @@
     setInterval(updateClockAndSession, 1000);
     updateClockAndSession();
 
-    // ==================== STATE & INITIAL LOGS ====================
+    // ==================== SEED LOGS (FOR ADMIN / DEMO) ====================
     const STORAGE_KEY = 'smc_matrix_terminal_v2';
-
     const DEFAULT_LOGS = [
       {
-        id: 'seed-1',
-        date: '2026-11-27',
-        type: 'TRADE',
-        pair: 'BTCUSD',
-        dir: 'SHORT',
-        session: 'London',
-        bias: 'Counter-Trend',
-        emotion: 'Impulsive',
-        pnl: -10.00,
-        potential: 0,
-        grade: 2,
+        id: 'seed-1', date: '2026-11-27', type: 'TRADE', pair: 'BTCUSD', dir: 'SHORT',
+        session: 'London', bias: 'Counter-Trend', emotion: 'Impulsive', pnl: -10.00, potential: 0, grade: 2,
         confluences: { poi: false, sweep: false, choch: false, bb: false, bos: false },
         notes: 'Entered blindly without confirmation. Pure gamble.'
       },
       {
-        id: 'seed-2',
-        date: '2026-11-27',
-        type: 'TRADE',
-        pair: 'BTCUSD',
-        dir: 'SHORT',
-        session: 'London',
-        bias: 'Counter-Trend',
-        emotion: 'Revenge',
-        pnl: -5.00,
-        potential: 0,
-        grade: 1,
+        id: 'seed-2', date: '2026-11-27', type: 'TRADE', pair: 'BTCUSD', dir: 'SHORT',
+        session: 'London', bias: 'Counter-Trend', emotion: 'Revenge', pnl: -5.00, potential: 0, grade: 1,
         confluences: { poi: false, sweep: false, choch: false, bb: false, bos: false },
         notes: 'Revenge trade hoping market would reverse instead of following price.'
       },
       {
-        id: 'seed-3',
-        date: '2026-11-27',
-        type: 'NO_TRADE',
-        pair: 'XAUUSD',
-        dir: 'NONE',
-        session: 'London',
-        bias: 'HTF Aligned',
-        emotion: 'Disciplined',
-        pnl: 0,
-        potential: 20.00,
-        grade: 10,
+        id: 'seed-3', date: '2026-11-27', type: 'NO_TRADE', pair: 'XAUUSD', dir: 'NONE',
+        session: 'London', bias: 'HTF Aligned', emotion: 'Disciplined', pnl: 0, potential: 20.00, grade: 10,
         confluences: { poi: true, sweep: true, choch: true, bb: true, bos: true },
         notes: 'Followed confirmations, price missed zone. Did not chase. +10 Discipline.'
       },
       {
-        id: 'seed-4',
-        date: '2026-11-30',
-        type: 'TRADE',
-        pair: 'BTCUSD',
-        dir: 'SHORT',
-        session: 'Asian',
-        bias: 'HTF Aligned',
-        emotion: 'Patient',
-        pnl: 22.00,
-        potential: 70.00,
-        grade: 8,
+        id: 'seed-4', date: '2026-11-30', type: 'TRADE', pair: 'BTCUSD', dir: 'SHORT',
+        session: 'Asian', bias: 'HTF Aligned', emotion: 'Patient', pnl: 22.00, potential: 70.00, grade: 8,
         confluences: { poi: true, sweep: true, choch: true, bb: true, bos: true },
         notes: 'Waited for HTF POI, 15m-3m Sweep, 5M CHoCH, 3M BB, 5M BOS. Bagged $22, exited early before $70 target.'
       },
       {
-        id: 'seed-5',
-        date: '2026-12-01',
-        type: 'NO_TRADE',
-        pair: 'BTCUSD',
-        dir: 'NONE',
-        session: 'Asian',
-        bias: 'HTF Aligned',
-        emotion: 'Disciplined',
-        pnl: 0,
-        potential: 0,
-        grade: 9,
+        id: 'seed-5', date: '2026-12-01', type: 'NO_TRADE', pair: 'BTCUSD', dir: 'NONE',
+        session: 'Asian', bias: 'HTF Aligned', emotion: 'Disciplined', pnl: 0, potential: 0, grade: 9,
         confluences: { poi: true, sweep: false, choch: false, bb: false, bos: false },
         notes: 'Zone got too deep already without clean LTF sweep entry. Let candle hit target TP without chasing.'
       },
       {
-        id: 'seed-6',
-        date: '2026-12-02',
-        type: 'TRADE',
-        pair: 'BTCUSD',
-        dir: 'LONG',
-        session: 'Asian',
-        bias: 'Counter-Trend',
-        emotion: 'Patient',
-        pnl: 1.34,
-        potential: 24.00,
-        grade: 9,
+        id: 'seed-6', date: '2026-12-02', type: 'TRADE', pair: 'BTCUSD', dir: 'LONG',
+        session: 'Asian', bias: 'Counter-Trend', emotion: 'Patient', pnl: 1.34, potential: 24.00, grade: 9,
         confluences: { poi: true, sweep: true, choch: true, bb: true, bos: true },
         notes: '1H OB + LTF sweep + 3M CHoCH + BOS + 3M BB broken. Counter-trend 1H bullish vs major HTF bearish. Cut due to aggressive pullback.'
       },
       {
-        id: 'seed-7',
-        date: '2026-12-02',
-        type: 'TRADE',
-        pair: 'BTCUSD',
-        dir: 'SHORT',
-        session: 'NY Overlap',
-        bias: 'HTF Aligned',
-        emotion: 'Patient',
-        pnl: 6.26,
-        potential: 6.26,
-        grade: 10,
+        id: 'seed-7', date: '2026-12-02', type: 'TRADE', pair: 'BTCUSD', dir: 'SHORT',
+        session: 'NY Overlap', bias: 'HTF Aligned', emotion: 'Patient', pnl: 6.26, potential: 6.26, grade: 10,
         confluences: { poi: true, sweep: true, choch: true, bb: true, bos: true },
         notes: 'Waited for all my confluence to show the direction of the chart. Did not force the trade.'
       },
       {
-        id: 'seed-8',
-        date: '2026-12-03',
-        type: 'TRADE',
-        pair: 'BTCUSD',
-        dir: 'LONG',
-        session: 'NY Overlap',
-        bias: 'Counter-Trend',
-        emotion: 'Patient',
-        pnl: 3.00,
-        potential: 13.00,
-        grade: 8,
+        id: 'seed-8', date: '2026-12-03', type: 'TRADE', pair: 'BTCUSD', dir: 'LONG',
+        session: 'NY Overlap', bias: 'Counter-Trend', emotion: 'Patient', pnl: 3.00, potential: 13.00, grade: 8,
         confluences: { poi: true, sweep: true, choch: true, bb: true, bos: true },
         notes: 'Risk: $17.80 (0.02 lot). All confluence tapped, closed prematurely at $3 due to NY volatility. Never consider a POI below 1H.'
       },
       {
-        id: 'seed-9',
-        date: '2026-12-04',
-        type: 'TRADE',
-        pair: 'BTCUSD',
-        dir: 'LONG',
-        session: 'Asian',
-        bias: 'Counter-Trend',
-        emotion: 'Impulsive',
-        pnl: -12.00,
-        potential: 18.00,
-        grade: 4,
+        id: 'seed-9', date: '2026-12-04', type: 'TRADE', pair: 'BTCUSD', dir: 'LONG',
+        session: 'Asian', bias: 'Counter-Trend', emotion: 'Impulsive', pnl: -12.00, potential: 18.00, grade: 4,
         confluences: { poi: false, sweep: false, choch: true, bb: true, bos: true },
         notes: 'Wrong POI marked (wrong timeframe below 1H). Force closed at -$12 instead of hitting -$21 max SL.'
       }
     ];
 
-    function loadLogs() {
+    // ==================== AUTH STATE & CLOUD SYNC ====================
+    let currentUser = null;
+    let isOfflineMode = false;
+    let logs = [];
+    let unsubscribeLogs = null;
+    let currentFilter = 'ALL';
+    let isSignupMode = false;
+
+    const authScreen = document.getElementById('auth-screen');
+    const authErrorBox = document.getElementById('auth-error-box');
+
+    function showAuthError(msg) {
+      authErrorBox.textContent = msg;
+      authErrorBox.classList.remove('hidden');
+    }
+
+    function clearAuthError() {
+      authErrorBox.classList.add('hidden');
+    }
+
+    document.getElementById('auth-tab-signin').addEventListener('click', () => {
+      isSignupMode = false;
+      clearAuthError();
+      document.getElementById('auth-tab-signin').classList.add('active');
+      document.getElementById('auth-tab-signup').classList.remove('active');
+      document.getElementById('signup-name-wrap').classList.add('hidden');
+      document.getElementById('auth-submit-btn').textContent = 'ACCESS TERMINAL →';
+    });
+
+    document.getElementById('auth-tab-signup').addEventListener('click', () => {
+      isSignupMode = true;
+      clearAuthError();
+      document.getElementById('auth-tab-signup').classList.add('active');
+      document.getElementById('auth-tab-signin').classList.remove('active');
+      document.getElementById('signup-name-wrap').classList.remove('hidden');
+      document.getElementById('auth-submit-btn').textContent = 'REGISTER ACCOUNT →';
+    });
+
+    // Record signup/login event for Admin + optional EmailJS
+    async function recordAuthActivity(user, eventType) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_LOGS));
-          return [...DEFAULT_LOGS];
+        const sessionFlag = `logged_event_${user.uid}_${eventType}`;
+        if (eventType === 'LOGIN' && sessionStorage.getItem(sessionFlag)) return;
+        sessionStorage.setItem(sessionFlag, '1');
+
+        const payload = {
+          uid: user.uid,
+          email: user.email || 'unknown',
+          displayName: user.displayName || (user.email ? user.email.split('@')[0] : 'Trader'),
+          eventType: eventType,
+          timestamp: serverTimestamp(),
+          clientTime: new Date().toLocaleString('en-US', { timeZone: 'Asia/Manila' }) + ' PHT'
+        };
+
+        await addDoc(collection(db, 'admin_events'), payload);
+
+        if (EMAILJS_PUBLIC_KEY && EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID) {
+          fetch('https://api.emailjs.com/api/v1.0/email/send', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              service_id: EMAILJS_SERVICE_ID,
+              template_id: EMAILJS_TEMPLATE_ID,
+              user_id: EMAILJS_PUBLIC_KEY,
+              template_params: {
+                event_type: eventType,
+                user_email: payload.email,
+                user_name: payload.displayName,
+                timestamp: payload.clientTime
+              }
+            })
+          }).catch(() => {});
         }
-        return JSON.parse(raw);
-      } catch (e) {
-        return [...DEFAULT_LOGS];
+      } catch (err) {
+        console.warn('Activity log skipped:', err.message);
       }
     }
 
-    function saveLogs(logs) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+    // Email/Password Submit
+    document.getElementById('email-auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearAuthError();
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const name = document.getElementById('auth-name').value.trim();
+      const submitBtn = document.getElementById('auth-submit-btn');
+      submitBtn.disabled = true;
+
+      try {
+        if (isSignupMode) {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          if (name) await updateProfile(cred.user, { displayName: name });
+          await recordAuthActivity(cred.user, 'NEW_REGISTRATION');
+        } else {
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          await recordAuthActivity(cred.user, 'LOGIN');
+        }
+      } catch (err) {
+        showAuthError(err.message.replace('Firebase: ', ''));
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Google Sign-In
+    document.getElementById('google-signin-btn').addEventListener('click', async () => {
+      clearAuthError();
+      try {
+        const result = await signInWithPopup(auth, googleProvider);
+        const isNew = result._tokenResponse?.isNewUser;
+        await recordAuthActivity(result.user, isNew ? 'NEW_REGISTRATION' : 'LOGIN');
+      } catch (err) {
+        showAuthError(err.message.replace('Firebase: ', ''));
+      }
+    });
+
+    // Offline Fallback Mode
+    document.getElementById('offline-mode-btn').addEventListener('click', () => {
+      isOfflineMode = true;
+      currentUser = null;
+      authScreen.classList.add('hidden');
+      document.getElementById('user-status-pill').textContent = 'LOCAL OFFLINE MODE';
+      document.getElementById('signout-btn').textContent = '[SIGN IN]';
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        logs = raw ? JSON.parse(raw) : [...DEFAULT_LOGS];
+      } catch (e) {
+        logs = [...DEFAULT_LOGS];
+      }
       renderAll();
+    });
+
+    // Sign Out / Switch Account
+    document.getElementById('signout-btn').addEventListener('click', async () => {
+      if (isOfflineMode) {
+        isOfflineMode = false;
+        authScreen.classList.remove('hidden');
+        return;
+      }
+      if (unsubscribeLogs) unsubscribeLogs();
+      await signOut(auth);
+    });
+
+    // Migrate Admin's local logs to Firestore on first login
+    async function migrateLocalLogsIfNeeded(uid) {
+      const migratedFlag = `cloud_migrated_${uid}`;
+      if (localStorage.getItem(migratedFlag)) return;
+
+      const userLogsRef = collection(db, 'users', uid, 'logs');
+      const existingSnap = await getDocs(userLogsRef);
+      if (!existingSnap.empty) {
+        localStorage.setItem(migratedFlag, '1');
+        return;
+      }
+
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const localEntries = raw ? JSON.parse(raw) : DEFAULT_LOGS;
+      if (Array.isArray(localEntries) && localEntries.length > 0) {
+        for (const item of localEntries) {
+          const docId = item.id || ('log-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6));
+          await setDoc(doc(db, 'users', uid, 'logs', docId), { ...item, id: docId });
+        }
+      }
+      localStorage.setItem(migratedFlag, '1');
     }
 
-    let logs = loadLogs();
-    let currentFilter = 'ALL';
+    // Load Admin Registration & Login Logs
+    async function loadAdminEvents() {
+      const listEl = document.getElementById('admin-events-list');
+      listEl.innerHTML = `<div class="text-[#8ea9c9]">Fetching activity logs...</div>`;
+      try {
+        const q = query(collection(db, 'admin_events'), orderBy('timestamp', 'desc'), limit(25));
+        const snap = await getDocs(q);
+        if (snap.empty) {
+          listEl.innerHTML = `<div class="text-[#8ea9c9]">No registration or login events recorded yet.</div>`;
+          return;
+        }
+        listEl.innerHTML = snap.docs.map(d => {
+          const ev = d.data();
+          const isNew = ev.eventType === 'NEW_REGISTRATION';
+          return `
+            <div class="flex items-center justify-between bg-[#030812] px-2.5 py-2 rounded border border-white/10 gap-2">
+              <div class="min-w-0">
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${isNew ? 'bg-[#00f0ff]/20 text-[#00f0ff]' : 'bg-white/10 text-white'}">
+                  ${isNew ? 'NEW USER' : 'LOGIN'}
+                </span>
+                <span class="text-white ml-1.5 truncate">${ev.email}</span>
+              </div>
+              <span class="text-[10px] text-[#8ea9c9] shrink-0">${ev.clientTime || ''}</span>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        listEl.innerHTML = `<div class="text-[#ff335f]">Could not load admin logs: ${err.message}</div>`;
+      }
+    }
+
+    document.getElementById('refresh-admin-events-btn').addEventListener('click', loadAdminEvents);
+
+    // Watch Auth State
+    onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        isOfflineMode = false;
+        currentUser = user;
+        authScreen.classList.add('hidden');
+        document.getElementById('user-status-pill').textContent = `CLOUD: ${user.email}`;
+        document.getElementById('signout-btn').textContent = '[LOGOUT]';
+
+        // Admin check
+        const isAdmin = (user.email || '').toLowerCase() === ADMIN_EMAIL.toLowerCase();
+        document.getElementById('admin-monitor-card').classList.toggle('hidden', !isAdmin);
+        if (isAdmin) {
+          await migrateLocalLogsIfNeeded(user.uid);
+          loadAdminEvents();
+        }
+
+        // Subscribe to real-time user logs in Firestore
+        if (unsubscribeLogs) unsubscribeLogs();
+        const userLogsCol = collection(db, 'users', user.uid, 'logs');
+        unsubscribeLogs = onSnapshot(userLogsCol, (snapshot) => {
+          logs = snapshot.docs.map(docSnap => ({ id: docSnap.id, ...docSnap.data() }));
+          renderAll();
+        });
+      } else if (!isOfflineMode) {
+        currentUser = null;
+        logs = [];
+        authScreen.classList.remove('hidden');
+      }
+    });
+
+    // Save / Delete Helpers (Cloud or Offline)
+    async function upsertLog(entryObj) {
+      if (currentUser) {
+        await setDoc(doc(db, 'users', currentUser.uid, 'logs', entryObj.id), entryObj);
+      } else {
+        const exists = logs.some(l => l.id === entryObj.id);
+        logs = exists ? logs.map(l => l.id === entryObj.id ? entryObj : l) : [...logs, entryObj];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+        renderAll();
+      }
+    }
+
+    async function removeLogById(id) {
+      if (currentUser) {
+        await deleteDoc(doc(db, 'users', currentUser.uid, 'logs', id));
+      } else {
+        logs = logs.filter(l => l.id !== id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+        renderAll();
+      }
+    }
 
     // ==================== NAVIGATION TABS ====================
     document.querySelectorAll('.nav-tab').forEach(btn => {
@@ -935,9 +1208,7 @@
           document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== target);
         });
 
-        if (target === 'terminal') {
-          renderAnalytics();
-        }
+        if (target === 'terminal') renderAnalytics();
       });
     });
 
@@ -1018,14 +1289,12 @@
 
     // ==================== RISK CALCULATOR ====================
     function updateCalculator() {
-      const pair = document.getElementById('calc-pair').value;
       const lot = parseFloat(document.getElementById('calc-lot').value) || 0;
       const sl = parseFloat(document.getElementById('calc-sl').value) || 0;
       const tp = parseFloat(document.getElementById('calc-tp').value) || 0;
 
-      const pipVal = (pair === 'XAUUSD' || pair === 'BTCUSD') ? 10 : 10;
-      const riskUsd = lot * sl * (pipVal / 10);
-      const rewardUsd = lot * tp * (pipVal / 10);
+      const riskUsd = lot * sl;
+      const rewardUsd = lot * tp;
       const rr = sl > 0 ? (tp / sl).toFixed(1) : '0.0';
 
       document.getElementById('calc-risk-usd').textContent = `$${riskUsd.toFixed(2)}`;
@@ -1105,11 +1374,11 @@
 
     document.getElementById('close-modal-btn').addEventListener('click', () => modal.classList.add('hidden'));
 
-    form.addEventListener('submit', e => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const id = document.getElementById('entry-id').value;
+      const id = document.getElementById('entry-id').value || ('log-' + Date.now());
       const entryObj = {
-        id: id || 'log-' + Date.now(),
+        id,
         date: document.getElementById('entry-date').value,
         type: document.getElementById('entry-type').value,
         pair: document.getElementById('entry-pair').value.toUpperCase().trim(),
@@ -1130,14 +1399,8 @@
         notes: document.getElementById('entry-notes').value.trim()
       };
 
-      if (id) {
-        logs = logs.map(item => item.id === id ? entryObj : item);
-      } else {
-        logs.push(entryObj);
-      }
-
       modal.classList.add('hidden');
-      saveLogs(logs);
+      await upsertLog(entryObj);
     });
 
     // ==================== HELPER: IS ON PLAN ====================
@@ -1158,7 +1421,7 @@
 
     function renderJournal() {
       const container = document.getElementById('journal-list');
-      const sorted = [...logs].sort((a, b) => b.date.localeCompare(a.date));
+      const sorted = [...logs].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
       const filtered = sorted.filter(item => {
         if (currentFilter === 'ON_PLAN') return isOnPlan(item);
@@ -1168,7 +1431,7 @@
       });
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="cyber-panel rounded-xl p-6 text-center font-mono-tech text-xs text-[#8ea9c9]">NO LOGS MATCH THIS FILTER.</div>`;
+        container.innerHTML = `<div class="cyber-panel rounded-xl p-6 text-center font-mono-tech text-xs text-[#8ea9c9]">NO LOGS YET. TAP "+ LOG NEW TRADE / NO-TRADE" TO START YOUR JOURNAL.</div>`;
         return;
       }
 
@@ -1239,10 +1502,9 @@
       if (found) openModal(found);
     };
 
-    window.deleteLog = function(id) {
+    window.deleteLog = async function(id) {
       if (confirm('Delete this journal log?')) {
-        logs = logs.filter(l => l.id !== id);
-        saveLogs(logs);
+        await removeLogById(id);
       }
     };
 
@@ -1277,7 +1539,6 @@
       document.getElementById('kpi-compliance').textContent = `${compliance}%`;
       document.getElementById('kpi-discipline-pts').textContent = `${noTrades.length} No-Trade Saves`;
 
-      // Early exit capture tracker
       const potentialTotal = wins.reduce((acc, w) => acc + (w.potential > 0 ? w.potential : w.pnl), 0);
       const capturePct = potentialTotal > 0 ? ((grossWin / potentialTotal) * 100).toFixed(0) : '0';
       document.getElementById('realized-wins-val').textContent = `$${grossWin.toFixed(2)}`;
@@ -1287,7 +1548,6 @@
         ? `You left $${(potentialTotal - grossWin).toFixed(2)} on the table across winning trades. Use partials + structure trail.`
         : 'Great target capture on winning runners.';
 
-      // Breakdowns
       const onPlanTrades = trades.filter(t => isOnPlan(t));
       const offPlanTrades = trades.filter(t => !isOnPlan(t));
       const htfTrades = trades.filter(t => t.bias === 'HTF Aligned');
@@ -1334,7 +1594,7 @@
       const h = rect.height;
       ctx.clearRect(0, 0, w, h);
 
-      const chrono = [...trades].sort((a, b) => a.date.localeCompare(b.date));
+      const chrono = [...trades].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
       const points = [0];
       let running = 0;
       chrono.forEach(t => {
@@ -1347,7 +1607,6 @@
       const range = maxVal - minVal || 1;
       const pad = 16;
 
-      // Zero baseline
       const zeroY = h - pad - ((0 - minVal) / range) * (h - pad * 2);
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
       ctx.setLineDash([4, 4]);
@@ -1359,7 +1618,6 @@
 
       if (points.length < 2) return;
 
-      // Line
       ctx.strokeStyle = '#00d2ff';
       ctx.lineWidth = 2.5;
       ctx.shadowColor = '#00d2ff';
@@ -1375,7 +1633,6 @@
       ctx.stroke();
       ctx.shadowBlur = 0;
 
-      // Dots
       points.forEach((val, idx) => {
         const x = pad + (idx / (points.length - 1)) * (w - pad * 2);
         const y = h - pad - ((val - minVal) / range) * (h - pad * 2);
@@ -1397,17 +1654,19 @@
       URL.revokeObjectURL(url);
     });
 
-    document.getElementById('import-json-input').addEventListener('change', e => {
+    document.getElementById('import-json-input').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = ev => {
+      reader.onload = async (ev) => {
         try {
           const imported = JSON.parse(ev.target.result);
           if (Array.isArray(imported)) {
-            logs = imported;
-            saveLogs(logs);
-            alert('Backup imported successfully!');
+            for (const item of imported) {
+              const docId = item.id || ('log-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6));
+              await upsertLog({ ...item, id: docId });
+            }
+            alert('Backup imported to your account!');
           }
         } catch (err) {
           alert('Invalid JSON backup file.');
@@ -1416,10 +1675,11 @@
       reader.readAsText(file);
     });
 
-    document.getElementById('restore-defaults-btn').addEventListener('click', () => {
-      if (confirm('Restore default 11-27 to 12-04 journal logs?')) {
-        logs = [...DEFAULT_LOGS];
-        saveLogs(logs);
+    document.getElementById('restore-defaults-btn').addEventListener('click', async () => {
+      if (confirm('Load the 9 sample journal logs (11-27 to 12-04) into your current account?')) {
+        for (const item of DEFAULT_LOGS) {
+          await upsertLog({ ...item });
+        }
       }
     });
 
@@ -1427,8 +1687,6 @@
       renderJournal();
       renderAnalytics();
     }
-
-    renderAll();
   </script>
 </body>
 </html>
